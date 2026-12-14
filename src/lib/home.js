@@ -1,4 +1,4 @@
-import {gsap, reduce, isClientNav, isNavLocked, onPage, onCleanup, $, $$, visited, sky, orbit, tilt, watch} from './site.js'
+import {gsap, reduce, isClientNav, isNavLocked, onPage, onCleanup, $, $$, visited, orbit, tilt, watch} from './site.js'
 import {groups, kindColor} from './groups.js'
 
 onPage(() => {
@@ -6,7 +6,6 @@ onPage(() => {
   if (!orbitBox) return
 
   const hero = watch($('.hero'))
-  sky($('#stars'), hero)
   const palette = Object.values(kindColor)
   orbit(orbitBox, 'ءبتثجحخدذرزسشصضطظعغفقكلمنهوي', c => palette[c.charCodeAt(0) % palette.length], hero)
   tilt($('.girih'), hero)

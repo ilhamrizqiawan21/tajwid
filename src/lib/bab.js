@@ -1,5 +1,5 @@
 // Halaman satu bab: panggung animasi per materi, modul interaktif, kuis.
-import {gsap, ScrollTrigger, reduce, isClientNav, onPage, onCleanup, $, $$, visit, visited, sky, watch} from './site.js'
+import {gsap, ScrollTrigger, reduce, isClientNav, onPage, onCleanup, $, $$, visit, visited} from './site.js'
 import {lessons, lessonsOf} from './lessons.js'
 import {buildScene} from './scene.js'
 import {wire, playerHTML} from './player.js'
@@ -8,8 +8,6 @@ import {wheel, makhraj, harakat, quiz} from './modules.js'
 onPage(() => {
   if (!$('[data-lesson]') && !$('[data-wheel]')) return
   const group = +document.body.dataset.group
-  const canvas = $('#stars')
-  if (canvas) sky(canvas, watch($('.bab-hero')))
 
   if (!reduce && !isClientNav() && scrollY <= 120) {
     const intro = gsap.timeline({defaults: {ease: 'power3.out'}})

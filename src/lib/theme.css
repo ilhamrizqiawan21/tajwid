@@ -10,8 +10,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--lapis)}
-body{margin:0;color:var(--parchment);font:400 17px/1.65 var(--sans);overflow-x:hidden;background:var(--lapis);position:relative;min-height:100svh}
-body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,var(--lapis-3),var(--lapis) 60%)}
+body{margin:0;color:var(--parchment);font:400 17px/1.65 var(--sans);overflow-x:hidden;background:transparent;position:relative;min-height:100svh}
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(125% 75% at 50% 0%,color-mix(in srgb,var(--lapis-3) 82%,var(--lapis)),var(--lapis) 58%,#0d1b42 100%)}
 h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.12;letter-spacing:-.01em}
 h1{font-size:clamp(40px,6vw,76px)}
 h2{font-size:clamp(30px,5vw,46px)}
@@ -66,9 +67,33 @@ section{padding:clamp(70px,11vw,130px) clamp(18px,5vw,56px)}
 .ghost:hover{color:var(--parchment);border-color:#ffffff66;background:#ffffff0a}
 .ghost:active{transform:scale(.98)}
 
-/* Langit dan bintang girih */
-.sky{position:absolute;inset:0;z-index:-2}
-.sky canvas{width:100%;height:100%;display:block}
+/* Langit galaksi, kabut Bima Sakti halus, dan bintang */
+.sky{position:fixed;inset:0;height:100lvh;z-index:-2;pointer-events:none;overflow:hidden}
+.sky::before{content:"";position:absolute;inset:-35%;pointer-events:none;transform:rotate(-22deg);
+  background:
+    radial-gradient(68% 34% at 50% 50%,rgba(127,182,242,.11) 0%,rgba(42,79,168,.14) 32%,rgba(24,48,106,.06) 58%,transparent 85%),
+    radial-gradient(42% 24% at 32% 45%,rgba(60,196,180,.065) 0%,rgba(60,196,180,.02) 48%,transparent 80%),
+    radial-gradient(38% 22% at 68% 55%,rgba(233,189,85,.055) 0%,rgba(233,189,85,.015) 48%,transparent 80%)}
+.sky::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(50% 44% at 86% 16%,rgba(127,182,242,.075) 0%,transparent 75%),
+    radial-gradient(46% 42% at 14% 84%,rgba(60,196,180,.055) 0%,transparent 75%)}
+.sky canvas{position:relative;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .sky::before{animation:sky-drift 34s ease-in-out infinite alternate;will-change:transform}
+  .sky::after{animation:sky-glow 26s ease-in-out infinite alternate;will-change:transform,opacity}
+}
+@media (prefers-reduced-motion:reduce){
+  .sky::before,.sky::after{animation:none!important}
+}
+@keyframes sky-drift{
+  0%{transform:rotate(-22deg) translate3d(-1.5%,-1%,0) scale(1)}
+  100%{transform:rotate(-20deg) translate3d(2%,1.5%,0) scale(1.06)}
+}
+@keyframes sky-glow{
+  0%{opacity:.78;transform:translate3d(0,0,0) scale(1)}
+  100%{opacity:1;transform:translate3d(-1.5%,1%,0) scale(1.05)}
+}
 
 /* Beranda */
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;overflow:hidden;isolation:isolate;padding:90px clamp(20px,5vw,64px) 40px}

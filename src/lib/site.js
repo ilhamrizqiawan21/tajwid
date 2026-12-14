@@ -163,35 +163,237 @@ document.addEventListener('astro:after-swap', () => {
   syncNav()
   syncTop()
   const canvas = $('#stars')
-  if (canvas) sky(canvas, watch($('.hero, .bab-hero')))
+  if (canvas) sky(canvas)
 })
 
 addEventListener('pagehide', stop)
 
-/* Langit berbintang */
-export function sky(canvas, isVisible = () => true) {
+/* Langit galaksi & bintang (lapis statis di kanvas cadangan + hanyutan pelan, kedip, dan bintang jatuh tipis) */
+export function sky(canvas) {
   if (!canvas || canvas.dataset.sky) return
   canvas.dataset.sky = '1'
   const ctx = canvas.getContext('2d')
-  let dots = []
-  const size = () => {
-    const r = devicePixelRatio || 1
-    canvas.width = canvas.offsetWidth * r; canvas.height = canvas.offsetHeight * r
-    dots = Array.from({length: Math.round(canvas.width * canvas.height / 9000 / r)}, () => ({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height, s: (Math.random() * 1.4 + .3) * r, p: Math.random() * 6.28, v: Math.random() * .03 + .005}))
+  if (!ctx) return
+  const layer = document.createElement('canvas')
+  const lctx = layer.getContext('2d')
+  let stars = [], glints = [], lastW = 0, lastH = 0, r = 1
+  let age = 0, nextMeteor = 2.2, meteor = null
+
+  const tints = ['#f4ecd8', '#f4ecd8', '#f6dc9a', '#b9c4e4', '#7fb6f2', '#8fe3d8']
+  const pick = () => tints[(Math.random() * tints.length) | 0]
+  const wrap = (v, m) => ((v % m) + m) % m
+
+  const galacticPoint = (w, h, bandBias = .62) => {
+    if (Math.random() > bandBias) return [Math.random() * w, Math.random() * h]
+    const t = Math.random() * 1.2 - .1
+    const spread = ((Math.random() + Math.random() + Math.random()) / 3 - .5) * .56
+    const cx = t * w - spread * h * .35
+    const cy = (1 - t * .72 - .14) * h + spread * h * .9
+    return [(cx + w) % w, (cy + h) % h]
+  }
+
+  const paintStatic = (w, h, area) => {
+    layer.width = w
+    layer.height = h
+    lctx.clearRect(0, 0, w, h)
+
+    lctx.strokeStyle = 'rgba(185, 196, 228, 0.11)'
+    lctx.lineWidth = Math.max(.8, .85 * r)
+    const anchors = [[.13, .2], [.83, .24], [.19, .76], [.85, .79]]
+    for (const [ax, ay] of anchors) {
+      const pts = Array.from({length: 4}, (_, k) => [
+        (ax + (k - 1.5) * .045 + (Math.random() - .5) * .03) * w,
+        (ay + Math.sin(k * 1.6) * .038 + (Math.random() - .5) * .025) * h
+      ])
+      lctx.beginPath()
+      pts.forEach(([x, y], i) => i ? lctx.lineTo(x, y) : lctx.moveTo(x, y))
+      lctx.stroke()
+      for (const [x, y] of pts) {
+        lctx.fillStyle = '#f6dc9a'
+        lctx.globalAlpha = .45
+        lctx.beginPath()
+        lctx.arc(x, y, 1.45 * r, 0, 6.28)
+        lctx.fill()
+      }
+    }
+
+    const dustCount = Math.min(620, Math.max(220, Math.round(area / 2200)))
+    for (let i = 0; i < dustCount; i++) {
+      const [x, y] = galacticPoint(w, h, .68)
+      const rad = (Math.random() * .6 + .45) * r
+      lctx.fillStyle = pick()
+      lctx.globalAlpha = .16 + Math.random() * .22
+      lctx.beginPath()
+      lctx.arc(x, y, rad, 0, 6.28)
+      lctx.fill()
+    }
+    lctx.globalAlpha = 1
+  }
+
+  const build = (force = false) => {
+    r = Math.min(devicePixelRatio || 1, 2)
+    const cssW = canvas.offsetWidth || innerWidth
+    const cssH = canvas.offsetHeight || innerHeight
+    if (!force && lastW && Math.abs(cssW - lastW) < 2 && Math.abs(cssH - lastH) < 2) return
+    lastW = cssW; lastH = cssH
+    const w = Math.round(cssW * r), h = Math.round(cssH * r), area = cssW * cssH
+    canvas.width = w; canvas.height = h
+    paintStatic(w, h, area)
+
+    const count = Math.min(220, Math.max(85, Math.round(area / 6200)))
+    stars = Array.from({length: count}, () => {
+      const [x, y] = galacticPoint(w, h, .55)
+      const depth = Math.random()
+      return {
+        x, y,
+        s: (depth * .8 + .7) * r,
+        p: Math.random() * 6.28,
+        v: .65 + Math.random() * 1.15,
+        spd: (3.2 + depth * 5.2) * r,
+        par: .02 + depth * .035,
+        base: .22 + Math.random() * .18,
+        amp: .14 + Math.random() * .22,
+        c: pick()
+      }
+    })
+
+    const glintCount = Math.min(12, Math.max(5, Math.round(cssW / 150)))
+    glints = Array.from({length: glintCount}, () => {
+      const [x, y] = galacticPoint(w, h, .6)
+      return {
+        x, y,
+        s: (Math.random() * 1.8 + 2.6) * r,
+        p: Math.random() * 6.28,
+        v: .55 + Math.random() * .7,
+        rot: Math.random() * 1.57,
+        rv: (Math.random() - .5) * .16,
+        spd: (4.8 + Math.random() * 4.5) * r,
+        par: .045,
+        c: Math.random() > .35 ? '#f6dc9a' : '#f4ecd8'
+      }
+    })
     draw()
   }
-  const draw = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.fillStyle = '#f6dc9a'
-    for (const d of dots) { ctx.globalAlpha = .25 + .55 * (Math.sin(d.p) * .5 + .5); ctx.beginPath(); ctx.arc(d.x, d.y, d.s, 0, 6.28); ctx.fill() }
+
+  const spawnMeteor = (w, h) => {
+    const rightToLeft = Math.random() > .45
+    const x0 = (rightToLeft ? .48 + Math.random() * .44 : .08 + Math.random() * .44) * w
+    const y0 = (.06 + Math.random() * .38) * h
+    const dist = (.16 + Math.random() * .12) * Math.min(w, h)
+    const ang = rightToLeft ? Math.PI * .78 : Math.PI * .22
+    meteor = {
+      x0, y0,
+      dx: Math.cos(ang) * dist,
+      dy: Math.sin(ang) * dist,
+      len: (.24 + Math.random() * .14) * dist,
+      dur: .85 + Math.random() * .35,
+      t: 0,
+      c: Math.random() > .4 ? '#f6dc9a' : '#f4ecd8'
+    }
   }
-  size(); addEventListener('resize', size)
-  let f = 0
-  const tick = () => { if (isVisible() && ++f % 3 === 0) { dots.forEach(d => d.p += d.v * 3); draw() } }
+
+  const draw = () => {
+    const w = canvas.width, h = canvas.height
+    if (!w || !h) return
+    const sy = reduce ? 0 : scrollY
+    ctx.clearRect(0, 0, w, h)
+
+    // Lapis debu galaksi & rasi melintas pelan tanpa sambungan
+    const ox = wrap(age * 2.1 * r, w)
+    const oy = wrap(-age * 1.0 * r - sy * .014 * r, h)
+    ctx.drawImage(layer, ox, oy)
+    if (ox > 0) ctx.drawImage(layer, ox - w, oy)
+    if (oy > 0) ctx.drawImage(layer, ox, oy - h)
+    if (ox > 0 && oy > 0) ctx.drawImage(layer, ox - w, oy - h)
+
+    for (const d of stars) {
+      const x = wrap(d.x + age * d.spd, w)
+      const y = wrap(d.y - age * d.spd * .45 - sy * d.par * r, h)
+      ctx.globalAlpha = d.base + d.amp * (Math.sin(d.p) * .5 + .5)
+      ctx.fillStyle = d.c
+      ctx.beginPath()
+      ctx.arc(x, y, d.s, 0, 6.28)
+      ctx.fill()
+    }
+
+    for (const g of glints) {
+      const x = wrap(g.x + age * g.spd, w)
+      const y = wrap(g.y - age * g.spd * .45 - sy * g.par * r, h)
+      const pulse = Math.sin(g.p) * .5 + .5
+      const a = .2 + .26 * pulse
+      const arm = g.s * (1.15 + .3 * pulse)
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.rotate(g.rot)
+      ctx.globalAlpha = a * .26
+      ctx.fillStyle = g.c
+      ctx.beginPath()
+      ctx.arc(0, 0, arm * 1.15, 0, 6.28)
+      ctx.fill()
+      ctx.globalAlpha = a
+      ctx.beginPath()
+      ctx.moveTo(0, -arm); ctx.lineTo(arm * .22, -arm * .22)
+      ctx.lineTo(arm, 0); ctx.lineTo(arm * .22, arm * .22)
+      ctx.lineTo(0, arm); ctx.lineTo(-arm * .22, arm * .22)
+      ctx.lineTo(-arm, 0); ctx.lineTo(-arm * .22, -arm * .22)
+      ctx.closePath()
+      ctx.fill()
+      ctx.restore()
+    }
+
+    if (meteor) {
+      const p = meteor.t / meteor.dur
+      const ease = 1 - Math.pow(1 - p, 2)
+      const hx = meteor.x0 + meteor.dx * ease
+      const hy = meteor.y0 + meteor.dy * ease
+      const mag = Math.hypot(meteor.dx, meteor.dy) || 1
+      const tx = hx - (meteor.dx / mag) * meteor.len * (1 - p * .45)
+      const ty = hy - (meteor.dy / mag) * meteor.len * (1 - p * .45)
+      const alpha = Math.sin(p * Math.PI) * .38
+      const grad = ctx.createLinearGradient(tx, ty, hx, hy)
+      grad.addColorStop(0, 'rgba(246, 220, 154, 0)')
+      grad.addColorStop(1, meteor.c)
+      ctx.save()
+      ctx.globalAlpha = alpha
+      ctx.strokeStyle = grad
+      ctx.lineWidth = 1.2 * r
+      ctx.lineCap = 'round'
+      ctx.beginPath()
+      ctx.moveTo(tx, ty)
+      ctx.lineTo(hx, hy)
+      ctx.stroke()
+      ctx.fillStyle = meteor.c
+      ctx.beginPath()
+      ctx.arc(hx, hy, 1.5 * r, 0, 6.28)
+      ctx.fill()
+      ctx.restore()
+    }
+
+    ctx.globalAlpha = 1
+  }
+
+  build(true)
+  addEventListener('resize', () => build(false))
+  const tick = (_time, deltaTime) => {
+    if (document.hidden) return
+    const dt = Math.min(deltaTime || 16.67, 50) / 1000
+    age += dt
+    for (const d of stars) d.p += d.v * dt
+    for (const g of glints) { g.p += g.v * dt; g.rot += g.rv * dt }
+    if (meteor) {
+      meteor.t += dt
+      if (meteor.t >= meteor.dur) meteor = null
+    } else if (age >= nextMeteor) {
+      spawnMeteor(canvas.width, canvas.height)
+      nextMeteor = age + 5.5 + Math.random() * 4
+    }
+    draw()
+  }
   if (!reduce) gsap.ticker.add(tick)
-  onCleanup(() => { removeEventListener('resize', size); gsap.ticker.remove(tick) })
 }
+
+const initialSky = $('#stars')
+if (initialSky) sky(initialSky)
 
 /* Orbit huruf 3D di sekitar huruf inti */
 export function orbit(box, glyphs, colorOf, isVisible = () => true) {

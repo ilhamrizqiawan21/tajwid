@@ -14,7 +14,6 @@ const letterRow = s => [...s.replace(/\s/g, '')].reduce((a, ch) => /[ً-ْ]/.tes
 ---
 <Base title={`${g.name} · Tajwid Interaktif`} description={g.intro} group={g.index}>
   <section class="bab-hero" style={`--g:${g.hue}`}>
-    <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
     <div class="bab-glyph" lang="ar" aria-hidden="true">{g.glyph}</div>
     <h1>{g.name}</h1>
     <p class="lead">{g.intro}</p>
