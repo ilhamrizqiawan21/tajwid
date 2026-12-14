@@ -1,34 +1,51 @@
 ---
 import Base from '../layouts/Base.astro'
-import {analysisMap} from '../lib/analysis.js'
+import {wordRules} from '../lib/analysis.js'
 import {lessons} from '../lib/lessons.js'
 import verses from '../verses.json'
 
 const WAQF = /^[ۖ-ۭ]+$/
 const words = ref => verses[ref].text.split(' ').filter(w => !WAQF.test(w))
-const refs = Object.keys(analysisMap).filter(r => r.split('.')[0] === '1')
+const refs = Object.keys(wordRules).filter(r => r.split('.')[0] === '1')
+const ruleIds = [...new Set(refs.flatMap(r => wordRules[r].flatMap(items => items.map(x => x.id))))]
 ---
-<Base title="Bedah Ayat Al-Fatihah · Tajwid Interaktif" description="Dengarkan Al-Fatihah, Al-Ikhlas, dan Al-Falaq kata demi kata, lalu lihat hukum tajwid setiap kata.">
+<Base title="Bedah Ayat Al-Fatihah · Tajwid Interaktif" description="Dengarkan Al-Fatihah, Al-Ikhlas, dan Al-Falaq kata demi kata, lalu lihat semua hukum tajwid setiap kata.">
   <section class="bedah">
     <h1>Bedah Ayat</h1>
-    <p class="lead">Putar ayatnya untuk mengikuti bacaan kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat hukum tajwidnya.</p>
-    <div class="choose surahs" role="group" aria-label="Pilih surah">
-      <button data-surah="1" aria-pressed="true">Al-Fatihah</button><button data-surah="112" aria-pressed="false">Al-Ikhlas</button><button data-surah="113" aria-pressed="false">Al-Falaq</button>
+    <p class="lead">Putar surah atau ayat untuk mengikuti bacaan kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat semua hukum tajwid yang berlaku.</p>
+    <div class="bedah-toolbar">
+      <div class="choose surahs" role="group" aria-label="Pilih surah">
+        <button type="button" data-surah="1" aria-pressed="true">Al-Fatihah</button>
+        <button type="button" data-surah="112" aria-pressed="false">Al-Ikhlas</button>
+        <button type="button" data-surah="113" aria-pressed="false">Al-Falaq</button>
+      </div>
+      <div class="bedah-tools">
+        <button type="button" class="play small" id="play-surah">Putar surah</button>
+        <button type="button" class="ghost small" id="bedah-rate" aria-pressed="false">Lambat 0,75×</button>
+        <button type="button" class="ghost small" id="bedah-colors" aria-pressed="true">Penanda warna</button>
+      </div>
     </div>
+    <div class="bedah-tags" role="group" aria-label="Sorot hukum pada surah">
+      <button type="button" class="tag-chip" data-filter="" aria-pressed="true">Semua hukum</button>
+      {ruleIds.map(id => (
+        <button type="button" class="tag-chip" data-filter={id} aria-pressed="false" style={`--c:${lessons[id].color}`}><i></i>{lessons[id].title}</button>
+      ))}
+    </div>
+    <p class="bedah-status" role="status" aria-live="polite"></p>
     <ol class="ayat">
       {refs.map(ref => (
         <li data-ref={ref}>
           <div class="line" lang="ar" dir="rtl">
             {words(ref).map((w, i) => (
-              <><button class="w" data-i={i} style={`--c:${lessons[analysisMap[ref][i]].color}`}>{w}</button>{' '}</>
+              <><button type="button" class="w" data-i={i} style={`--c:${lessons[wordRules[ref][i][0].id].color}`}>{w}</button>{' '}</>
             ))}
             <span class="num" lang="ar">{(+ref.split('.')[1]).toLocaleString('ar-EG')}</span>
           </div>
-          <button class="play small" data-full>Putar ayat {ref.split('.')[1]}</button>
+          <button type="button" class="play small" data-full>Putar ayat {ref.split('.')[1]}</button>
         </li>
       ))}
     </ol>
-    <div class="finding" aria-live="polite"><p class="hint">Ketuk salah satu kata pada ayat untuk melihat hukum tajwidnya.</p></div>
+    <div class="finding" aria-live="polite"><p class="hint">Ketuk salah satu kata pada ayat untuk mendengar bacaannya dan melihat semua hukum tajwidnya.</p></div>
   </section>
   <script>import '../lib/bedah.js'</script>
 </Base>

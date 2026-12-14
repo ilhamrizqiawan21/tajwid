@@ -90,7 +90,7 @@ const HEAD = `<g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round
 export function makhraj(box) {
   box.innerHTML = `<div class="mk"><svg class="head" viewBox="0 0 210 185" role="img" aria-label="Skema alat ucap dari samping">${HEAD}
       <path class="flow" d="M165 170 Q160 120 150 100 Q130 70 100 75 Q70 80 45 85" fill="none"/>
-      ${points.map((p, i) => `<circle class="spot" data-p="${i}" cx="${p[3]}" cy="${p[4]}" r="4.5"/>`).join('')}
+      ${points.map((p, i) => `<circle class="spot" data-p="${i}" cx="${p[3]}" cy="${p[4]}" r="5.5" role="button" tabindex="0" aria-pressed="false" aria-label="${p[1]}: ${p[0].split('').join(' ')}"/>`).join('')}
       <circle class="glow" r="14"/><circle class="dot" r="6"/></svg>
     <div class="mk-info"><h3 class="mk-region"></h3><p class="mk-letters" lang="ar"></p><p class="mk-desc"></p>
       <div class="mk-tiles" dir="rtl">${[...letters].map(c => `<button data-char="${c}" lang="ar" aria-label="${names[c]}">${c}</button>`).join('')}</div>
@@ -98,7 +98,7 @@ export function makhraj(box) {
   const glow = $('.glow', box), dot = $('.dot', box), flow = $('.flow', box)
   const len = flow.getTotalLength()
   gsap.set(flow, {strokeDasharray: len, strokeDashoffset: len})
-  let mkTl = null
+  let mkTl = null, touched = false
   const show = (i, c, animate = true) => {
     const p = points[i]
     mkTl?.kill()
@@ -106,6 +106,7 @@ export function makhraj(box) {
     $('.mk-letters', box).textContent = p[0].split('').join(' ').replace('ّ ', 'ّ ')
     $('.mk-desc', box).textContent = p[2]
     $$('[data-char]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.char === c))
+    $$('[data-pt]', box).forEach(b => b.setAttribute('aria-pressed', !c && +b.dataset.pt === i))
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.fromTo($$('.mk-info h3, .mk-info p', box), {opacity: .35, y: 4}, {opacity: 1, y: 0, duration: .26, ease: 'power2.out', clearProps: 'transform,opacity'})
     }
@@ -114,20 +115,30 @@ export function makhraj(box) {
       .to([glow, dot], {attr: {cx: p[3], cy: p[4]}, duration: .6, ease: 'power3.out'}, 0)
       .fromTo(glow, {attr: {r: 30}, opacity: .9}, {attr: {r: 14}, opacity: .5, duration: .6}, '-=.2')
       .to(flow, {opacity: 0, duration: .4})
-    $$('.spot', box).forEach(s => s.classList.toggle('on', +s.dataset.p === i))
+    $$('.spot', box).forEach(s => { const on = +s.dataset.p === i; s.classList.toggle('on', on); s.setAttribute('aria-pressed', on) })
   }
-  $$('[data-char]', box).forEach(b => b.onclick = () => { const c = b.dataset.char; show(points.findIndex((p, i) => i > 0 && p[0].includes(c)), c, true); playSyllable(c + 'َ') })
-  $$('[data-pt]', box).forEach(b => b.onclick = () => show(+b.dataset.pt, null, true))
+  $$('[data-char]', box).forEach(b => b.onclick = () => { touched = true; const c = b.dataset.char; show(points.findIndex((p, i) => i > 0 && p[0].includes(c)), c, true); if (sound.on) playSyllable(c + 'َ') })
+  $$('[data-pt]', box).forEach(b => b.onclick = () => { touched = true; show(+b.dataset.pt, null, true) })
+  $$('.spot', box).forEach(s => {
+    const pickSpot = () => {
+      touched = true
+      const i = +s.dataset.p, c = i > 0 && i < 16 ? points[i][0][0] : null
+      show(i, c, true)
+      if (c && sound.on) playSyllable(c + 'َ')
+    }
+    s.onclick = pickSpot
+    s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSpot() } }
+  })
   gsap.set([glow, dot], {attr: {cx: points[2][3], cy: points[2][4]}})
   show(2, 'ح', false)
-  return () => show(2, 'ح', true)
+  return () => { if (!touched) show(2, 'ح', true) }
 }
 
 /* ---------- Harakat ---------- */
 const marks = [['َ', 'Fathah', 'a', 'Garis di atas huruf'], ['ِ', 'Kasrah', 'i', 'Garis di bawah huruf'], ['ُ', 'Dammah', 'u', 'Wau kecil di atas huruf']]
 const stems = ['’', 'b', 't', 'ts', 'j', 'ḥ', 'kh', 'd', 'dz', 'r', 'z', 's', 'sy', 'sh', 'dh', 'th', 'zh', '‘', 'gh', 'f', 'q', 'k', 'l', 'm', 'n', 'h', 'w', 'y']
 export function harakat(box) {
-  let c = 'ب', m = 1
+  let c = 'ب', m = 1, touched = false
   box.innerHTML = `<div class="hk"><div class="hk-stage"><span class="hk-letter" lang="ar"></span><span class="hk-sound"></span></div>
     <div class="choose" role="group" aria-label="Harakat">${marks.map(([g, n], i) => `<button data-m="${i}">${n}</button>`).join('')}</div>
     <div class="mk-tiles" dir="rtl">${[...letters].map(x => `<button data-c="${x}" lang="ar" aria-label="${names[x]}">${x}</button>`).join('')}</div>
@@ -145,10 +156,10 @@ export function harakat(box) {
       .fromTo(S, {opacity: 0, letterSpacing: '.3em'}, {opacity: 1, letterSpacing: '0em', duration: .42, clearProps: 'letterSpacing,opacity'}, '<.12')
     if (sound.on && !(await playSyllable(c + marks[m][0]))) $('.note', box).textContent = 'Audio tidak tersedia. Coba lagi.'
   }
-  $$('[data-m]', box).forEach(b => b.onclick = () => { m = +b.dataset.m; render(true) })
-  $$('[data-c]', box).forEach(b => b.onclick = () => { c = b.dataset.c; render(true) })
+  $$('[data-m]', box).forEach(b => b.onclick = () => { touched = true; m = +b.dataset.m; render(true) })
+  $$('[data-c]', box).forEach(b => b.onclick = () => { touched = true; c = b.dataset.c; render(true) })
   render(false)
-  return () => render(true)
+  return () => { if (!touched) render(true) }
 }
 
 /* ---------- Kuis ---------- */

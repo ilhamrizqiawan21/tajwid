@@ -43,7 +43,7 @@ export function buildScene(el, l, over = {}) {
       .set(one, {x: 0, opacity: 1, scale: 1, filter: 'blur(0px)', color: 'var(--gold)'}).set(two, {opacity: .25, scale: 1}).set(waves, {opacity: 0})
     cap(steps[0])
     if (k === 'clear') {
-      tl.to(one, {scale: 1.22, textShadow: '0 0 30px #e9bd55', duration: .4}).to(one, {scale: 1, textShadow: '0 0 0px #e9bd55', duration: .3})
+      tl.to(one, {scale: 1.22, textShadow: '0 0 26px color-mix(in srgb, var(--gold) 70%, transparent)', duration: .4}).to(one, {scale: 1, textShadow: '0 0 0px transparent', duration: .3})
         .fromTo(wall, {opacity: 0, scaleY: .3}, {opacity: 1, scaleY: 1.3, duration: .3}, '<')
       cap(steps[1])
       tl.to(two, {opacity: 1, scale: 1.15, duration: .35}).to(two, {scale: 1, duration: .3}).to(wall, {opacity: 0, duration: .4}, '<')
@@ -77,11 +77,11 @@ export function buildScene(el, l, over = {}) {
     el.innerHTML = `${WAVES}<div class="pair" aria-hidden="true">${orb('one', a)}</div>${count(2)}<p class="cap"></p>`
     const one = $('.one', el), waves = $('.waves', el), arcs = $$('.waves path', el), dots = $$('.dots i', el)
     tl.call(() => dots.forEach(d => d.classList.remove('on'))).set(waves, {opacity: 0}).set(one, {scale: 1})
-    cap(steps[0]); tl.to(one, {scale: 1.12, textShadow: '0 0 34px var(--c)', duration: .4})
+    cap(steps[0]); tl.to(one, {scale: 1.12, textShadow: '0 0 26px color-mix(in srgb, var(--c) 65%, transparent)', duration: .4})
     cap(steps[1])
     for (const i of [0, 1]) tl.set(waves, {opacity: 1}).fromTo(arcs, {opacity: 0, scale: .5, transformOrigin: '50% 100%'}, {opacity: 1, scale: 1.1, duration: .45, stagger: .08})
       .to(one, {scale: 1.18, duration: .2}, '<').to(one, {scale: 1.1, duration: .25}).call(() => dots[i].classList.add('on'))
-    tl.to(one, {scale: 1, textShadow: '0 0 0px var(--c)', duration: .4}).to(waves, {opacity: 0, duration: .3}, '<')
+    tl.to(one, {scale: 1, textShadow: '0 0 0px transparent', duration: .4}).to(waves, {opacity: 0, duration: .3}, '<')
     return tl
   }
 
@@ -94,7 +94,7 @@ export function buildScene(el, l, over = {}) {
     const one = $('.one', el), two = $('.two', el), t1 = $('.w-heavy .tongue', el), t2 = $('.w-light .tongue', el)
     tl.set([one, two], {scale: 1}).set([t1, t2], {y: 10, opacity: 0})
     cap('Tebal: pangkal lidah naik, rongga mulut penuh')
-    tl.to(t1, {y: -6, opacity: 1, duration: .5}).to(one, {scale: 1.22, textShadow: '0 0 28px var(--c)', duration: .5}, '<').to(one, {scale: 1.08, duration: .3})
+    tl.to(t1, {y: -6, opacity: 1, duration: .5}).to(one, {scale: 1.22, textShadow: '0 0 24px color-mix(in srgb, var(--c) 60%, transparent)', duration: .5}, '<').to(one, {scale: 1.08, duration: .3})
     cap('Tipis: pangkal lidah turun, bunyi ringan')
     tl.to(t2, {y: 6, opacity: 1, duration: .5}).to(two, {scale: .92, opacity: .85, duration: .5}, '<').to(two, {scale: 1, opacity: 1, duration: .3})
     return tl
@@ -163,7 +163,7 @@ export function buildScene(el, l, over = {}) {
   if (k === 'signs') {
     el.innerHTML = `<div class="signs">${l.signs.map(([g, m]) => `<div class="sign"><b lang="ar">${g}</b><span>${m}</span></div>`).join('')}</div>`
     tl.fromTo($$('.sign', el), {opacity: 0, y: 14, scale: .9}, {opacity: 1, y: 0, scale: 1, duration: .45, stagger: .12})
-      .fromTo($$('.sign b', el), {textShadow: '0 0 0px #c9b6ff'}, {textShadow: '0 0 22px #c9b6ff', duration: .4, stagger: .12, yoyo: true, repeat: 1}, '<.2')
+      .fromTo($$('.sign b', el), {textShadow: '0 0 0px transparent'}, {textShadow: '0 0 18px color-mix(in srgb, var(--c) 60%, transparent)', duration: .4, stagger: .12, yoyo: true, repeat: 1}, '<.2')
     return tl
   }
 

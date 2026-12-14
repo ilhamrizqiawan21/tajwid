@@ -25,26 +25,35 @@ export const playerHTML = (ref, phrase, {slow = true, full = true} = {}) => `<di
 
 /* Tombol putar: potongan audio + animasi yang durasinya disamakan. */
 export function wire(box, {ref, phrase, tl, onPlay}) {
-  const ayah = box.querySelector('.ayah'), note = box.querySelector('.note'), btn = box.querySelector('.play')
+  const ayah = box.querySelector('.ayah'), note = box.querySelector('.note')
+  const btn = box.querySelector('.play'), slowBtn = box.querySelector('[data-slow]'), fullBtn = box.querySelector('[data-full]')
+  const controls = [btn, slowBtn, fullBtn].filter(Boolean)
   const range = locate(ref, phrase)
   const light = i => box.querySelectorAll('.w').forEach(w => w.classList.toggle('now', +w.dataset.i === i))
-  const done = () => { btn.removeAttribute('aria-busy'); light(-1) }
-  async function listen(full) {
-    if (btn.hasAttribute('aria-busy')) { stop(); return }
+  const done = () => { controls.forEach(b => b.removeAttribute('aria-busy')); light(-1) }
+  async function listen(mode = 'clip') {
+    const activeBtn = mode === 'full' ? fullBtn : mode === 'slow' ? slowBtn : btn
+    if (activeBtn?.hasAttribute('aria-busy')) { stop(); return }
+    stop()
+    const full = mode === 'full', rate = mode === 'slow' ? .75 : 1
     onPlay?.()
     note.textContent = ''
     ayah.innerHTML = ayahHTML(ref, phrase, full)
-    if (!sound.on) { tl?.timeScale(1).restart(); note.textContent = 'Suara dimatikan. Hanya animasi.'; return }
-    btn.setAttribute('aria-busy', 'true')
-    const ok = await play({ref, range: full ? null : range, onWord: light, onEnd: done,
-      onStart: d => { if (tl && !full && tl.duration()) tl.timeScale(Math.max(.45, Math.min(2.2, tl.duration() / Math.max(d, .8)))).restart() }})
+    if (!sound.on) {
+      tl?.timeScale(mode === 'slow' ? .45 : 1).restart()
+      note.textContent = mode === 'slow' ? 'Suara dimatikan. Animasi diperlambat.' : 'Suara dimatikan. Hanya animasi.'
+      return
+    }
+    activeBtn?.setAttribute('aria-busy', 'true')
+    const ok = await play({ref, range: full ? null : range, rate, onWord: light, onEnd: done,
+      onStart: d => { if (tl && !full && tl.duration()) tl.timeScale(Math.max(.35, Math.min(2.2, tl.duration() / Math.max(d / rate, .8)))).restart() }})
     if (!ok) {
-      done(); tl?.timeScale(1).restart()
+      done(); tl?.timeScale(mode === 'slow' ? .45 : 1).restart()
       note.textContent = canPlay(ref) ? 'Audio gagal dimuat. Coba lagi.' : 'Potongan audio ayat ini belum tersedia.'
     }
   }
-  btn.onclick = () => listen(false)
-  box.querySelector('[data-full]')?.addEventListener('click', () => listen(true))
-  box.querySelector('[data-slow]')?.addEventListener('click', () => { stop(); tl?.timeScale(.45).restart() })
+  btn.onclick = () => listen('clip')
+  fullBtn?.addEventListener('click', () => listen('full'))
+  slowBtn?.addEventListener('click', () => listen('slow'))
   return {listen}
 }

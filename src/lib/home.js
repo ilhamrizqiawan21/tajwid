@@ -1,4 +1,4 @@
-import {gsap, reduce, isClientNav, isNavLocked, onPage, onCleanup, $, $$, visited, orbit, tilt, watch} from './site.js'
+import {gsap, reduce, isClientNav, isNavLocked, onPage, onCleanup, $, $$, orbit, tilt, watch} from './site.js'
 import {groups, kindColor} from './groups.js'
 
 onPage(() => {
@@ -50,19 +50,11 @@ onPage(() => {
   if (heroEl) heroSpy.observe(heroEl)
   onCleanup(() => { spy.disconnect(); heroSpy.disconnect() })
 
-  // Bintang kemajuan tiap bab
-  $$('[data-lessons]').forEach(a => {
-    const ids = a.dataset.lessons.split(',').map(Number)
-    const seen = ids.filter(i => visited.has(i)).length
-    $$('.ch-stars i', a).forEach((s, k) => s.classList.toggle('on', k < seen))
-    if (seen) $('.ch-count', a).textContent = `${seen} dari ${ids.length} materi dibuka`
-  })
-
   // Ayat contoh: kata menyala bergiliran saat terlihat
   if (!reduce) {
     const words = $$('.feature-ayah span')
     const featTl = gsap.timeline({repeat: -1, repeatDelay: 1, paused: true})
-      .to(words, {color: '#e9bd55', textShadow: '0 0 18px #e9bd5588', duration: .3, stagger: {each: .6, yoyo: true, repeat: 1}})
+      .to(words, {color: 'var(--gold)', textShadow: '0 0 16px color-mix(in srgb, var(--gold) 50%, transparent)', duration: .3, stagger: {each: .6, yoyo: true, repeat: 1}})
     const featEl = $('.feature')
     if (featEl) {
       const featIo = new IntersectionObserver(([e]) => e.isIntersecting ? featTl.play() : featTl.pause())

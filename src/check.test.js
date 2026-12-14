@@ -6,6 +6,7 @@ import verses from './verses.json' with {type:'json'}
 import pairs from './pairs.json' with {type:'json'}
 import timing from './timing.json' with {type:'json'}
 import {lessons as shown, groups as babs} from './lib/lessons.js'
+import {wordRules} from './lib/analysis.js'
 test('Referensi, penanda, dan cuplikan ayat',()=>{
  for(const {phrase,ref} of [...lessons,...Object.values(pairs)]){
    assert.match(phrase,/^[^\[]*\[.+\][^\]]*$/)
@@ -76,4 +77,19 @@ test('Semua penggalan materi, tempat lain, dan pasangan huruf ditemukan rentang 
     for (const [ref, phrase] of (l.extra || [])) assert.ok(locate(ref, phrase), `locate extra gagal: ${l.title} (${ref})`)
   }
   for (const [k, v] of Object.entries(pairs)) assert.ok(locate(v.ref, v.phrase), `locate pair gagal: ${k}`)
+})
+
+test('Anotasi Bedah Ayat cocok jumlah katanya dan merujuk materi yang sah', () => {
+  const WAQF = /^[ۖ-ۭ]+$/
+  for (const [ref, list] of Object.entries(wordRules)) {
+    const w = verses[ref].text.split(' ').filter(x => !WAQF.test(x))
+    assert.equal(list.length, w.length, `${ref}: jumlah kata analisis tidak cocok`)
+    for (const items of list) {
+      assert.ok(items.length >= 1, `${ref}: kata tanpa hukum`)
+      for (const item of items) {
+        assert.ok(shown[item.id], `${ref}: id materi tidak valid (${item.id})`)
+        assert.ok(item.note && item.note.length > 5, `${ref}: catatan kosong`)
+      }
+    }
+  }
 })

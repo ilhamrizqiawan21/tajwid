@@ -1,5 +1,5 @@
 // Halaman satu bab: panggung animasi per materi, modul interaktif, kuis.
-import {gsap, ScrollTrigger, reduce, isClientNav, onPage, onCleanup, $, $$, visit, visited} from './site.js'
+import {gsap, ScrollTrigger, reduce, isClientNav, onPage, onCleanup, $, $$} from './site.js'
 import {lessons, lessonsOf} from './lessons.js'
 import {buildScene} from './scene.js'
 import {wire, playerHTML} from './player.js'
@@ -16,10 +16,6 @@ onPage(() => {
     onCleanup(() => intro.kill())
   }
   document.documentElement.classList.add('ready')
-
-  // Materi yang sudah pernah dibuka diberi tanda bintang di daftar isi
-  const markToc = () => $$('.toc a').forEach(a => a.classList.toggle('seen', visited.has(+a.dataset.i)))
-  markToc()
 
   // Modul yang berdiri sendiri (roda huruf)
   $$('[data-wheel]').forEach(box => {
@@ -39,13 +35,13 @@ onPage(() => {
     else { tl = buildScene(sceneEl, l); if (reduce) tl.progress(1) }
     onCleanup(() => tl?.kill())
     const player = $('.player', art)
-    const mount = (ref, phrase) => { player.innerHTML = playerHTML(ref, phrase, {slow: !!tl}); wire(player, {ref, phrase, tl, onPlay: () => visit(l.index)}) }
+    const mount = (ref, phrase) => { player.innerHTML = playerHTML(ref, phrase, {slow: !!tl}); wire(player, {ref, phrase, tl}) }
     mount(l.ref, l.phrase)
     $$('[data-extra]', art).forEach(b => b.onclick = () => {
       $$('[data-extra]', art).forEach(x => x.setAttribute('aria-pressed', x === b))
       mount(b.dataset.ref, b.dataset.extra); $('.play', player).click()
     })
-    ScrollTrigger.create({trigger: art, start: 'top 60%', once: true, onEnter: () => { visit(l.index); markToc(); if (!reduce) run() }})
+    ScrollTrigger.create({trigger: art, start: 'top 60%', once: true, onEnter: () => { if (!reduce) run() }})
     stage.style.setProperty('--c', l.color)
   }
   $$('[data-lesson]').forEach(initLesson)

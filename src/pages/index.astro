@@ -28,11 +28,11 @@ import {groups, lessonsOf} from '../lib/lessons.js'
         const ls = lessonsOf(g.index)
         return (
           <li style={`--g:${g.hue}`}>
-            <a href={`/bab/${g.slug}/`} data-bab={g.index} data-lessons={ls.map(l => l.index).join(',')}>
+            <a href={`/bab/${g.slug}/`} data-bab={g.index}>
               <span class="ch-glyph" lang="ar" aria-hidden="true">{g.glyph}</span>
               <span class="ch-name">{g.name}</span>
               <span class="ch-intro">{g.intro}</span>
-              <span class="ch-meta"><span class="ch-stars" aria-hidden="true">{ls.map(() => <i></i>)}</span><span class="ch-count">{ls.length} materi</span></span>
+              <span class="ch-meta"><span class="ch-count">{ls.length} materi</span></span>
             </a>
           </li>
         )
@@ -42,17 +42,17 @@ import {groups, lessonsOf} from '../lib/lessons.js'
 
   <section class="map" id="tajwid" aria-labelledby="t-tajwid">
     <h2 id="t-tajwid">Tajwid</h2>
-    <p class="lead">Sepuluh bab hukum bacaan. Bintang emas menandai materi yang sudah kamu buka.</p>
+    <p class="lead">Sepuluh bab hukum bacaan, dari nun sukun hingga bacaan gharib.</p>
     <ol class="chapters">
       {groups.slice(1).map(g => {
         const ls = lessonsOf(g.index)
         return (
           <li style={`--g:${g.hue}`}>
-            <a href={`/bab/${g.slug}/`} data-bab={g.index} data-lessons={ls.map(l => l.index).join(',')}>
+            <a href={`/bab/${g.slug}/`} data-bab={g.index}>
               <span class="ch-glyph" lang="ar" aria-hidden="true">{g.glyph}</span>
               <span class="ch-name">{g.name}</span>
               <span class="ch-intro">{g.intro}</span>
-              <span class="ch-meta"><span class="ch-stars" aria-hidden="true">{ls.map(() => <i></i>)}</span><span class="ch-count">{ls.length} materi</span></span>
+              <span class="ch-meta"><span class="ch-count">{ls.length} materi</span></span>
             </a>
           </li>
         )

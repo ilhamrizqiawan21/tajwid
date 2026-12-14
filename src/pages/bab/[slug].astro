@@ -18,7 +18,7 @@ const letterRow = s => [...s.replace(/\s/g, '')].reduce((a, ch) => /[ً-ْ]/.tes
     <h1>{g.name}</h1>
     <p class="lead">{g.intro}</p>
     <nav class="toc" aria-label="Materi di bab ini">
-      {list.map(l => <a href={`#${l.slug}`} data-i={l.index} style={`--c:${l.color}`}>{l.title}</a>)}
+      {list.map(l => <a href={`#${l.slug}`} style={`--c:${l.color}`}>{l.title}</a>)}
     </nav>
   </section>
 

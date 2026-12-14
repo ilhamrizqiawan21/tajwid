@@ -1,6 +1,6 @@
 # Tajwid Interaktif
 
-Prototipe lokal Astro 7 untuk belajar tajwid siswa MTs. Memerlukan JavaScript. Mode gelap dan nomor materi yang disimpan berada di localStorage browser. Tanpa akun, basis data, kuis atau pengiriman rekaman suara. Audio diputar dari berkas lokal.
+Prototipe lokal Astro 7 untuk belajar tajwid siswa MTs. Memerlukan JavaScript. Hanya preferensi tampilan (mode terang/gelap) dan status suara yang disimpan di localStorage browser; tanpa akun, basis data, penyimpanan riwayat/progres belajar, kuis tersimpan, atau pengiriman rekaman suara. Audio diputar dari berkas lokal.
 
 ## Menjalankan
 
@@ -16,10 +16,10 @@ Buka http://127.0.0.1:4321/ setelah proses siap. Jika port sedang dipakai pratin
 
 ## Struktur situs
 
-- `/` beranda: orbit huruf 3D dan peta 11 bab, dengan bintang kemajuan (localStorage `tajwid.visited`).
+- `/` beranda: orbit huruf 3D dan peta 11 bab dengan latar langit statis.
 - `/bab/<slug>/` satu halaman per bab (src/pages/bab/[slug].astro). Setiap materi punya panggung animasi GSAP dan pemutar penggalan tilawah. Modul khusus: peta makhraj dan harakat (bab 1), tanwin dan roda huruf nun (bab 2), roda mim (bab 3), roda alif lam (bab 4), penggaris ketukan mad, perbandingan berhenti dan sambung, kuis tebak hukum.
-- `/bedah-ayat/` Al-Fatihah, Al-Ikhlas dan Al-Falaq kata demi kata dengan sorotan karaoke. Ketuk kata untuk mendengar kata itu saja.
-- `/klasik/` versi lama untuk perbandingan. `/nun-sukun/` diarahkan ke bab nun.
+- `/bedah-ayat/` Al-Fatihah, Al-Ikhlas dan Al-Falaq kata demi kata dengan sorotan karaoke, multi-hukum per kata, pemutaran satu surah berurutan, kontrol kecepatan 0,75×, filter sorot hukum, dan toggle penanda warna. Ketuk kata untuk mendengar kata itu saja.
+- `/nun-sukun/` diarahkan ke bab nun.
 
 Kode bersama ada di src/lib: clip.js (potongan audio), lessons.js (jenis animasi dan data tampilan 59 materi; teks sebab dan cara tetap di src/data.js), scene.js (panggung animasi), player.js, modules.js, theme.css.
 

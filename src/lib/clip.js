@@ -1,10 +1,8 @@
 // Pemutar potongan tilawah: hanya kata yang sedang dibahas, bukan ayat penuh.
 import verses from '../verses.json'
-import base from '../timing.json'
-import halus from '../timing-halus.json'
+import timing from '../timing-halus.json'
 
-// Batas kata sudah dihaluskan ke titik paling sepi (scripts/haluskan-batas.py); timing.json menjadi cadangan.
-const timing = {...base, ...halus}
+// Batas kata sudah dihaluskan ke titik paling sepi (scripts/haluskan-batas.py).
 
 const WAQF = /^[ۖ-ۭ]+$/
 const norm = s => s.normalize('NFC')
