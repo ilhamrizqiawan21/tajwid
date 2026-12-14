@@ -143,15 +143,16 @@ export function buildScene(el, l, over = {}) {
     el.innerHTML = `<div class="pair" aria-hidden="true"><span class="orb one word" lang="ar"></span></div>
       <p class="latin"></p><div class="choose" role="group" aria-label="Pilih keadaan">${l.states.map((s, i) => `<button data-state="${i}" aria-pressed="${i === 0}">${s.label}</button>`).join('')}</div><p class="cap" aria-live="polite"></p>`
     const word = $('.word', el), latin = $('.latin', el)
-    let cur = 0
+    let cur = 0, stTl = null
     const show = i => {
       const s = l.states[i]
       cur = i
+      stTl?.kill()
       $$('[data-state]', el).forEach(x => x.setAttribute('aria-pressed', +x.dataset.state === i))
-      gsap.timeline().to([word, latin], {opacity: 0, filter: 'blur(8px)', duration: .18})
+      stTl = gsap.timeline().to([word, latin], {opacity: 0, filter: 'blur(6px)', duration: .16})
         .call(() => { word.textContent = s.glyph; latin.textContent = s.read; $('.cap', el).textContent = s.note })
-        .to([word, latin], {opacity: 1, filter: 'blur(0px)', duration: .35})
-        .fromTo(word, {scale: 1.12}, {scale: 1, duration: .5, ease: 'back.out(2)'}, '<')
+        .to([word, latin], {opacity: 1, filter: 'blur(0px)', duration: .32, clearProps: 'filter,opacity'})
+        .fromTo(word, {scale: 1.1}, {scale: 1, duration: .45, ease: 'back.out(2)', clearProps: 'transform'}, '<')
     }
     $$('[data-state]', el).forEach(x => x.onclick = () => show(+x.dataset.state))
     word.textContent = l.states[0].glyph; latin.textContent = l.states[0].read; $('.cap', el).textContent = l.states[0].note

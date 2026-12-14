@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "node --test src/check.test.js",
-    "timing": "node scripts/ambil-timing.mjs"
+    "timing": "node scripts/ambil-timing.mjs",
+    "halus": "python3 scripts/haluskan-batas.py"
   },
   "keywords": [],
   "author": "",

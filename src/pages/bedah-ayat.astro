@@ -1,15 +1,34 @@
 ---
 import Base from '../layouts/Base.astro'
+import {analysisMap} from '../lib/analysis.js'
+import {lessons} from '../lib/lessons.js'
+import verses from '../verses.json'
+
+const WAQF = /^[ۖ-ۭ]+$/
+const words = ref => verses[ref].text.split(' ').filter(w => !WAQF.test(w))
+const refs = Object.keys(analysisMap).filter(r => r.split('.')[0] === '1')
 ---
-<Base title="Bedah Ayat · Tajwid Interaktif" description="Dengarkan Al-Fatihah, Al-Ikhlas, dan Al-Falaq kata demi kata, lalu lihat hukum tajwid setiap kata.">
+<Base title="Bedah Ayat Al-Fatihah · Tajwid Interaktif" description="Dengarkan Al-Fatihah, Al-Ikhlas, dan Al-Falaq kata demi kata, lalu lihat hukum tajwid setiap kata.">
   <section class="bedah">
     <h1>Bedah Ayat</h1>
-    <p class="lead">Putar ayatnya untuk mendengar kata demi kata menyala. Ketuk satu kata untuk mendengarnya sendirian dan melihat hukum tajwidnya.</p>
+    <p class="lead">Putar ayatnya untuk mengikuti bacaan kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat hukum tajwidnya.</p>
     <div class="choose surahs" role="group" aria-label="Pilih surah">
-      <button data-surah="1">Al-Fatihah</button><button data-surah="112">Al-Ikhlas</button><button data-surah="113">Al-Falaq</button>
+      <button data-surah="1" aria-pressed="true">Al-Fatihah</button><button data-surah="112" aria-pressed="false">Al-Ikhlas</button><button data-surah="113" aria-pressed="false">Al-Falaq</button>
     </div>
-    <ol class="ayat"></ol>
-    <div class="finding" aria-live="polite"></div>
+    <ol class="ayat">
+      {refs.map(ref => (
+        <li data-ref={ref}>
+          <div class="line" lang="ar" dir="rtl">
+            {words(ref).map((w, i) => (
+              <><button class="w" data-i={i} style={`--c:${lessons[analysisMap[ref][i]].color}`}>{w}</button>{' '}</>
+            ))}
+            <span class="num" lang="ar">{(+ref.split('.')[1]).toLocaleString('ar-EG')}</span>
+          </div>
+          <button class="play small" data-full>Putar ayat {ref.split('.')[1]}</button>
+        </li>
+      ))}
+    </ol>
+    <div class="finding" aria-live="polite"><p class="hint">Ketuk salah satu kata pada ayat untuk melihat hukum tajwidnya.</p></div>
   </section>
   <script>import '../lib/bedah.js'</script>
 </Base>

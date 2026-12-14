@@ -1,6 +1,10 @@
 // Pemutar potongan tilawah: hanya kata yang sedang dibahas, bukan ayat penuh.
 import verses from '../verses.json'
-import timing from '../timing.json'
+import base from '../timing.json'
+import halus from '../timing-halus.json'
+
+// Batas kata sudah dihaluskan ke titik paling sepi (scripts/haluskan-batas.py); timing.json menjadi cadangan.
+const timing = {...base, ...halus}
 
 const WAQF = /^[ۖ-ۭ]+$/
 const norm = s => s.normalize('NFC')
@@ -8,10 +12,10 @@ export const words = ref => verses[ref].text.split(' ').filter(w => !WAQF.test(w
 export const verseName = ref => `QS. ${verses[ref].name} ${ref.replace('.', ':')}`
 export const SHORT = 6 // ayat sampai 6 kata boleh diputar penuh bila timestamp belum ada
 
-// Posisi penggalan (tanpa kurung) di dalam ayat: [kata awal, kata sesudah akhir].
+// Posisi penggalan (tanpa kurung dan tanda waqaf terpisah) di dalam ayat: [kata awal, kata sesudah akhir].
 // Urutan harakat disamakan dengan NFC; penggalan boleh berupa bagian kata.
 export function locate(ref, phrase) {
-  const raw = norm(phrase.replace(/[\[\]]/g, ''))
+  const raw = norm(phrase.replace(/[\[\]]/g, '').replace(/[ۖ-ۭ]+/g, ' ').replace(/\s+/g, ' ').trim())
   const joined = words(ref).map(norm).join(' ')
   const at = joined.indexOf(raw)
   if (at < 0) return null
@@ -57,7 +61,29 @@ let raf = 0, current = null
 export function stop() {
   cancelAnimationFrame(raf)
   audio.pause()
-  if (current) { const c = current; current = null; c.onEnd?.(false) }
+  audio.volume = 1
+  if (current) { const c = current; current = null; c.abort?.(); c.onEnd?.(false) }
+}
+
+function waitAudio(event, timeoutMs = 4000, signal) {
+  return new Promise((ok, no) => {
+    if (signal?.aborted) { no(new Error('aborted')); return }
+    let timer = 0
+    const done = fn => () => { cleanup(); fn() }
+    const onErr = done(() => no(new Error('audio error')))
+    const onOk = done(ok)
+    const onAbort = done(() => no(new Error('aborted')))
+    const cleanup = () => {
+      clearTimeout(timer)
+      audio.removeEventListener(event, onOk)
+      audio.removeEventListener('error', onErr)
+      signal?.removeEventListener('abort', onAbort)
+    }
+    audio.addEventListener(event, onOk, {once: true})
+    audio.addEventListener('error', onErr, {once: true})
+    signal?.addEventListener('abort', onAbort, {once: true})
+    timer = setTimeout(done(ok), timeoutMs)
+  })
 }
 
 /**
@@ -72,34 +98,52 @@ export async function play({ref, range = null, onWord, onEnd, onStart, rate = 1}
   let t0 = 0, t1 = Infinity
   if (range) {
     if (times && times[range[0]] && times[range[1] - 1]) {
-      t0 = Math.max(0, times[range[0]][0] - 0.06)
-      t1 = times[range[1] - 1][1] + 0.28
+      t0 = Math.max(0, times[range[0]][0] - 0.03)
+      t1 = times[range[1] - 1][1] + 0.03
     } else if (words(ref).length > SHORT) return false
   }
   const src = '/audio/' + verses[ref].file
-  if (!audio.src.endsWith(src)) { audio.src = src; audio.load() }
-  audio.playbackRate = rate
-  current = {onEnd}
+  const ac = new AbortController()
+  current = {onEnd, abort: () => ac.abort()}
   const me = current
   try {
-    if (audio.readyState < 1) await new Promise((ok, no) => { audio.onloadedmetadata = ok; audio.onerror = no })
-    audio.currentTime = t0
+    if (!audio.src.endsWith(src)) { audio.src = src; audio.load() }
+    if (audio.readyState < 2) await waitAudio('canplay', 6000, ac.signal)
+    if (current !== me) return false
+    const dur = Number.isFinite(audio.duration) ? audio.duration : Infinity
+    if (t1 !== Infinity) t1 = Math.min(dur, t1)
+    audio.playbackRate = rate
+    audio.volume = t0 > 0 ? 0.1 : 1
+    if (Math.abs(audio.currentTime - t0) > 0.015) {
+      audio.currentTime = t0
+      await waitAudio('seeked', 2000, ac.signal)
+      if (current !== me) return false
+    }
     await audio.play()
+    if (current !== me) { audio.pause(); return false }
   } catch {
     if (current === me) { current = null; onEnd?.(false) }
     return false
   }
-  onStart?.(t1 === Infinity ? audio.duration - t0 : t1 - t0)
+  const dur = Number.isFinite(audio.duration) ? audio.duration : t1
+  const stopAt = t1 === Infinity ? dur : Math.min(dur, t1)
+  onStart?.(Math.max(0.2, stopAt - t0))
   let last = -1
   const tick = () => {
     if (current !== me) return
     const t = audio.currentTime
+    // fade singkat di awal (15ms) dan akhir (35ms) agar potongan tidak berderak
+    const fin = (t - t0) / 0.015 + 0.1
+    const fout = t1 === Infinity ? 1 : (stopAt - t) / 0.035
+    audio.volume = Math.max(0, Math.min(1, fin, fout))
     if (times && onWord) {
       let i = -1
       for (let k = 0; k < times.length; k++) if (times[k] && t >= times[k][0] && t < times[k][1] + 0.05) i = k
       if (i !== -1 && i !== last) { last = i; onWord(i) }
     }
-    if (t >= t1 || audio.ended) { audio.pause(); current = null; onEnd?.(true); return }
+    if ((t >= stopAt && t >= t0 - 0.05) || audio.ended) {
+      audio.pause(); audio.volume = 1; current = null; onEnd?.(true); return
+    }
     raf = requestAnimationFrame(tick)
   }
   raf = requestAnimationFrame(tick)

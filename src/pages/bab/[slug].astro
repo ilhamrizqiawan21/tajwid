@@ -29,12 +29,12 @@ const letterRow = s => [...s.replace(/\s/g, '')].reduce((a, ch) => /[ً-ْ]/.tes
         <h2 id="t-tanwin">Tanwin adalah nun yang bersembunyi</h2>
         <p>Dua harakat di akhir kata sebenarnya dibaca dengan bunyi nun mati. Karena itu hukum tanwin sama persis dengan hukum <span lang="ar" class="ar-inline">نْ</span>.</p>
         <div class="choose" role="group" aria-label="Pilih tanwin">
-          <button data-tanwin="0">Fathatain</button><button data-tanwin="1">Kasratain</button><button data-tanwin="2">Dammatain</button>
+          <button data-tanwin="0" aria-pressed="false">Fathatain</button><button data-tanwin="1" aria-pressed="true">Kasratain</button><button data-tanwin="2" aria-pressed="false">Dammatain</button>
         </div>
       </div>
       <div class="tanwin-demo" aria-live="polite">
-        <div class="word" lang="ar" dir="rtl"></div><div class="equals" aria-hidden="true">=</div><div class="word" lang="ar" dir="rtl"></div>
-        <p class="read"></p>
+        <div class="word" lang="ar" dir="rtl">عَلَقٍ</div><div class="equals" aria-hidden="true">=</div><div class="word" lang="ar" dir="rtl">عَلَقِ<span class="hidden-nun">نْ</span></div>
+        <p class="read">dibaca ‘alaqin</p>
       </div>
     </section>
   )}

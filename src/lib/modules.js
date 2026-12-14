@@ -44,6 +44,7 @@ export function wheel(box) {
   $$('[data-mode]', box).forEach(b => b.onclick = () => { mode = b.dataset.mode; $$('[data-mode]', box).forEach(x => x.setAttribute('aria-pressed', x === b)); pick(picked, true) })
   function pick(c, run) {
     stop(); picked = c
+    hubTl?.kill()
     buttons.forEach(b => b.setAttribute('aria-pressed', b.textContent === c))
     const rule = cfg.rule(c), ex = pairs[mode + c]
     const first = mode === 'تنوين' ? 'ـ' + (ex?.phrase.match(/[ً-ٍ]/)?.[0] || 'ٌ') : cfg.modes.find(m => m[0] === mode)[2]
@@ -53,10 +54,13 @@ export function wheel(box) {
     res.innerHTML = `<h3>${rule.title}</h3><p>${cfg.modes.find(m => m[0] === mode)[1]} bertemu ${names[c]} (<span lang="ar">${c}</span>): ${rule.idea.toLowerCase()}.</p>
       ${ex ? playerHTML(ex.ref, ex.phrase, {slow: false}) : `<p class="note">Lihat contohnya di materi <a href="#${rule.slug}">${rule.title}</a>.</p>`}`
     if (ex) wire(res, {ref: ex.ref, phrase: ex.phrase, tl: hubTl})
+    if (run && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(res.children, {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .26, stagger: .03, ease: 'power2.out', clearProps: 'transform,opacity'})
+    }
     if (run) { hubTl.restart(); if (ex && sound.on) $('.play', res).click() } else hubTl.progress(1)
   }
   pick(box.dataset.start || letters[Math.floor(letters.length / 2)], false)
-  return () => hubTl?.restart()
+  return {run: () => hubTl?.restart(), destroy: () => { removeEventListener('resize', place); hubTl?.kill() }}
 }
 
 /* ---------- Peta makhraj ---------- */
@@ -94,24 +98,29 @@ export function makhraj(box) {
   const glow = $('.glow', box), dot = $('.dot', box), flow = $('.flow', box)
   const len = flow.getTotalLength()
   gsap.set(flow, {strokeDasharray: len, strokeDashoffset: len})
-  const show = (i, c) => {
+  let mkTl = null
+  const show = (i, c, animate = true) => {
     const p = points[i]
+    mkTl?.kill()
     $('.mk-region', box).textContent = p[1]
     $('.mk-letters', box).textContent = p[0].split('').join(' ').replace('ّ ', 'ّ ')
     $('.mk-desc', box).textContent = p[2]
     $$('[data-char]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.char === c))
-    gsap.timeline().set(flow, {strokeDashoffset: len, opacity: 1})
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo($$('.mk-info h3, .mk-info p', box), {opacity: .35, y: 4}, {opacity: 1, y: 0, duration: .26, ease: 'power2.out', clearProps: 'transform,opacity'})
+    }
+    mkTl = gsap.timeline().set(flow, {strokeDashoffset: len, opacity: 1})
       .to(flow, {strokeDashoffset: 0, duration: .7, ease: 'power1.in'})
       .to([glow, dot], {attr: {cx: p[3], cy: p[4]}, duration: .6, ease: 'power3.out'}, 0)
       .fromTo(glow, {attr: {r: 30}, opacity: .9}, {attr: {r: 14}, opacity: .5, duration: .6}, '-=.2')
       .to(flow, {opacity: 0, duration: .4})
     $$('.spot', box).forEach(s => s.classList.toggle('on', +s.dataset.p === i))
   }
-  $$('[data-char]', box).forEach(b => b.onclick = () => { const c = b.dataset.char; show(points.findIndex((p, i) => i > 0 && p[0].includes(c)), c); playSyllable(c + 'َ') })
-  $$('[data-pt]', box).forEach(b => b.onclick = () => show(+b.dataset.pt, null))
+  $$('[data-char]', box).forEach(b => b.onclick = () => { const c = b.dataset.char; show(points.findIndex((p, i) => i > 0 && p[0].includes(c)), c, true); playSyllable(c + 'َ') })
+  $$('[data-pt]', box).forEach(b => b.onclick = () => show(+b.dataset.pt, null, true))
   gsap.set([glow, dot], {attr: {cx: points[2][3], cy: points[2][4]}})
-  show(2, 'ح')
-  return () => show(2, 'ح')
+  show(2, 'ح', false)
+  return () => show(2, 'ح', true)
 }
 
 /* ---------- Harakat ---------- */
@@ -131,8 +140,9 @@ export function harakat(box) {
     S.textContent = stems[letters.indexOf(c)] + marks[m][2]
     $('.note', box).textContent = marks[m][3]
     if (!run) return
-    gsap.timeline().fromTo(L, {scale: .7, opacity: 0, y: m === 1 ? -20 : 20}, {scale: 1, opacity: 1, y: 0, duration: .5, ease: 'back.out(2)'})
-      .fromTo(S, {opacity: 0, letterSpacing: '.4em'}, {opacity: 1, letterSpacing: '0em', duration: .5}, '<.15')
+    gsap.killTweensOf([L, S])
+    gsap.timeline().fromTo(L, {scale: .75, opacity: 0, y: m === 1 ? -16 : 16}, {scale: 1, opacity: 1, y: 0, duration: .42, ease: 'back.out(2)', clearProps: 'transform,opacity'})
+      .fromTo(S, {opacity: 0, letterSpacing: '.3em'}, {opacity: 1, letterSpacing: '0em', duration: .42, clearProps: 'letterSpacing,opacity'}, '<.12')
     if (sound.on && !(await playSyllable(c + marks[m][0]))) $('.note', box).textContent = 'Audio tidak tersedia. Coba lagi.'
   }
   $$('[data-m]', box).forEach(b => b.onclick = () => { m = +b.dataset.m; render(true) })
@@ -157,13 +167,16 @@ export function quiz(box, groupLessons) {
   }
   let deck = [], streak = 0
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
-  function ask() {
+  function ask(animate = false) {
     stop()
     if (!deck.length) deck = shuffle([...pool])
     const q = deck.pop()
     box.innerHTML = `<div class="phrase" lang="ar" dir="rtl">${markup(q.phrase)}</div><p class="cite">${verseName(q.ref)}</p>
       <div class="answers">${choices.map(r => `<button data-r="${r.index}" style="--c:${r.color}">${r.title}</button>`).join('')}</div>
       <div class="feedback" aria-live="polite"></div><div class="streak" aria-label="Benar berturut-turut: ${streak}">${'<i></i>'.repeat(Math.min(streak, 10))}</div>`
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo($$('.phrase, .cite, .answers', box), {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .28, stagger: .04, ease: 'power2.out', clearProps: 'transform,opacity'})
+    }
     $$('.answers button', box).forEach(b => b.onclick = () => {
       const right = +b.dataset.r === q.answer.index
       $$('.answers button', box).forEach(x => { x.disabled = true; if (+x.dataset.r === q.answer.index) x.classList.add('right') })
@@ -175,12 +188,12 @@ export function quiz(box, groupLessons) {
       const hear = () => sound.on && play({ref: q.ref, range: locate(q.ref, q.phrase)})
       hear()
       $('[data-again]', box).onclick = hear
-      $('[data-next]', box).onclick = ask
+      $('[data-next]', box).onclick = () => ask(true)
       $('[data-next]', box).focus({preventScroll: true})
       if (right && !matchMedia('(prefers-reduced-motion: reduce)').matches) burst(box, b)
     })
   }
-  ask()
+  ask(false)
 }
 function burst(box, from) {
   const o = box.getBoundingClientRect(), r = from.getBoundingClientRect()

@@ -7,7 +7,8 @@ export const markup = s => s.replace('[', '<mark>').replace(']', '</mark>')
 export function ayahHTML(ref, phrase, full = false) {
   const w = words(ref), range = locate(ref, phrase)
   if (!range) return w.join(' ')
-  const pw = phrase.split(' ')
+  const clean = phrase.replace(/\s*[ۖ-ۭ]+\s*/g, ' ').replace(/\[\s+/g, '[').replace(/\s+\]/g, ']').trim()
+  const pw = clean.split(/\s+/)
   const from = full ? 0 : Math.max(0, range[0] - 2), to = full ? w.length : Math.min(w.length, range[1] + 2)
   const html = w.slice(from, to).map((t, k) => {
     const i = from + k, inside = i >= range[0] && i < range[1]
@@ -39,7 +40,7 @@ export function wire(box, {ref, phrase, tl, onPlay}) {
       onStart: d => { if (tl && !full && tl.duration()) tl.timeScale(Math.max(.45, Math.min(2.2, tl.duration() / Math.max(d, .8)))).restart() }})
     if (!ok) {
       done(); tl?.timeScale(1).restart()
-      note.textContent = canPlay(ref) ? 'Audio gagal dimuat. Coba lagi.' : 'Potongan audio ayat ini belum tersedia. Jalankan npm run timing.'
+      note.textContent = canPlay(ref) ? 'Audio gagal dimuat. Coba lagi.' : 'Potongan audio ayat ini belum tersedia.'
     }
   }
   btn.onclick = () => listen(false)

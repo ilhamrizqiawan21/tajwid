@@ -39,3 +39,41 @@ test('Setiap materi punya jenis animasi, timestamp, dan penggalan yang ditemukan
  }
  assert.equal(new Set(shown.map(l=>l.slug)).size,59)
 })
+
+test('Batas kata yang dihaluskan runtut, tidak terpotong sempit, dan menutup ujung ayat', () => {
+  const base = JSON.parse(fs.readFileSync('src/timing.json', 'utf8'))
+  const halus = JSON.parse(fs.readFileSync('src/timing-halus.json', 'utf8'))
+  assert.deepEqual(Object.keys(halus).sort(), Object.keys(base).sort())
+  for (const ref of Object.keys(base)) {
+    const a = base[ref], b = halus[ref]
+    assert.equal(a.length, b.length, `${ref}: jumlah segmen berubah`)
+    const scaled = b.at(-1)[3] > a.at(-1)[3] * 1.18
+    b.forEach((s, j) => {
+      assert.ok(s[3] > s[2], `${ref}: segmen ${j} tidak berdurasi`)
+      assert.ok(s[3] - s[2] >= 140, `${ref}: segmen ${j} terlalu sempit (${s[3] - s[2]}ms)`)
+      assert.equal([s[0], s[1]].join(), [a[j][0], a[j][1]].join(), `${ref}: indeks kata berubah`)
+      if (!scaled) assert.ok(Math.abs(s[2] - a[j][2]) <= 360, `${ref}: awal segmen ${j} bergeser terlalu jauh`)
+      if (j < b.length - 1) assert.equal(s[3], b[j + 1][2], `${ref}: batas ${j} tidak bersambung`)
+    })
+    assert.ok(b.at(-1)[3] >= a.at(-1)[3] - 60, `${ref}: ujung ayat terpotong`)
+  }
+})
+
+test('Semua penggalan materi, tempat lain, dan pasangan huruf ditemukan rentang katanya', () => {
+  const WAQF = /^[ۖ-ۭ]+$/
+  const norm = s => s.normalize('NFC')
+  const locate = (ref, phrase) => {
+    const w = verses[ref].text.split(' ').filter(x => !WAQF.test(x))
+    const raw = norm(phrase.replace(/[\[\]]/g, '').replace(/[ۖ-ۭ]+/g, ' ').replace(/\s+/g, ' ').trim())
+    const joined = w.map(norm).join(' ')
+    const at = joined.indexOf(raw)
+    if (at < 0) return null
+    const spaces = s => (s.match(/ /g) || []).length
+    return [spaces(joined.slice(0, at)), spaces(joined.slice(0, at + raw.length - 1)) + 1]
+  }
+  for (const l of shown) {
+    assert.ok(locate(l.ref, l.phrase), `locate gagal: ${l.title} (${l.ref})`)
+    for (const [ref, phrase] of (l.extra || [])) assert.ok(locate(ref, phrase), `locate extra gagal: ${l.title} (${ref})`)
+  }
+  for (const [k, v] of Object.entries(pairs)) assert.ok(locate(v.ref, v.phrase), `locate pair gagal: ${k}`)
+})
