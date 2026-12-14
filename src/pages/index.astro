@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro'
+import {groups, lessonsOf} from '../lib/lessons.js'
+---
+<Base title="Tajwid Interaktif · Lihat bunyinya, dengar bacaannya">
+  <section class="hero" aria-labelledby="judul">
+    <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+    <div class="visual" aria-hidden="true">
+      <div class="girih">
+        <svg viewBox="-100 -100 200 200" class="star s1"><use href="#rub"/></svg>
+        <svg viewBox="-100 -100 200 200" class="star s2"><use href="#rub"/></svg>
+        <svg viewBox="-100 -100 200 200" class="star s3"><use href="#rub"/></svg>
+      </div>
+      <div class="orbit" id="orbit"></div>
+      <div class="core" lang="ar"><span id="core">نْ</span></div>
+    </div>
+    <div class="hero-text">
+      <h1 id="judul">Lihat bunyinya,<br/>dengar bacaannya</h1>
+      <p>Setiap hukum tajwid adalah peristiwa bunyi: nun yang melebur, huruf yang memantul, vokal yang memanjang. Di sini kamu bisa melihatnya bergerak dan mendengarnya dari tilawah aslinya.</p>
+      <div class="cta-row"><a class="cta" href="#makharij">Makharijul Huruf</a><a class="ghost-link" href="#tajwid">Tajwid</a></div>
+    </div>
+  </section>
+
+  <section class="map" id="makharij" aria-labelledby="t-makharij">
+    <h2 id="t-makharij">Makharijul Huruf</h2>
+    <p class="lead">Dari mana setiap huruf keluar, bagaimana harakat dibaca, dan seperti apa sifat bunyinya.</p>
+    <ol class="chapters solo">
+      {[groups[0]].map(g => {
+        const ls = lessonsOf(g.index)
+        return (
+          <li style={`--g:${g.hue}`}>
+            <a href={`/bab/${g.slug}/`} data-bab={g.index} data-lessons={ls.map(l => l.index).join(',')}>
+              <span class="ch-glyph" lang="ar" aria-hidden="true">{g.glyph}</span>
+              <span class="ch-name">{g.name}</span>
+              <span class="ch-intro">{g.intro}</span>
+              <span class="ch-meta"><span class="ch-stars" aria-hidden="true">{ls.map(() => <i></i>)}</span><span class="ch-count">{ls.length} materi</span></span>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  </section>
+
+  <section class="map" id="tajwid" aria-labelledby="t-tajwid">
+    <h2 id="t-tajwid">Tajwid</h2>
+    <p class="lead">Sepuluh bab hukum bacaan. Bintang emas menandai materi yang sudah kamu buka.</p>
+    <ol class="chapters">
+      {groups.slice(1).map(g => {
+        const ls = lessonsOf(g.index)
+        return (
+          <li style={`--g:${g.hue}`}>
+            <a href={`/bab/${g.slug}/`} data-bab={g.index} data-lessons={ls.map(l => l.index).join(',')}>
+              <span class="ch-glyph" lang="ar" aria-hidden="true">{g.glyph}</span>
+              <span class="ch-name">{g.name}</span>
+              <span class="ch-intro">{g.intro}</span>
+              <span class="ch-meta"><span class="ch-stars" aria-hidden="true">{ls.map(() => <i></i>)}</span><span class="ch-count">{ls.length} materi</span></span>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  </section>
+
+  <section class="feature" aria-labelledby="t-bedah">
+    <div>
+      <h2 id="t-bedah">Bedah Ayat</h2>
+      <p class="lead">Dengarkan Al-Fatihah, Al-Ikhlas, dan Al-Falaq kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat hukum tajwidnya.</p>
+      <a class="cta" href="/bedah-ayat/">Buka Bedah Ayat</a>
+    </div>
+    <div class="feature-ayah" lang="ar" dir="rtl" aria-hidden="true"><span>قُلْ</span> <span>هُوَ</span> <span class="lit">اللَّهُ</span> <span>أَحَدٌ</span></div>
+  </section>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="rub" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="-60" y="-60" width="120" height="120"/>
+        <rect x="-60" y="-60" width="120" height="120" transform="rotate(45)"/>
+        <circle r="38"/>
+        <rect x="-27" y="-27" width="54" height="54" transform="rotate(22.5)"/>
+        <rect x="-27" y="-27" width="54" height="54" transform="rotate(67.5)"/>
+        <circle r="92" stroke-dasharray="2 6"/>
+      </g>
+    </defs>
+  </svg>
+  <script>import '../lib/home.js'</script>
+</Base>

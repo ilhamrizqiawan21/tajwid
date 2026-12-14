@@ -1,0 +1,41 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {lessons,groups} from './data.js'
+import verses from './verses.json' with {type:'json'}
+import pairs from './pairs.json' with {type:'json'}
+import timing from './timing.json' with {type:'json'}
+import {lessons as shown, groups as babs} from './lib/lessons.js'
+test('Referensi, penanda, dan cuplikan ayat',()=>{
+ for(const {phrase,ref} of [...lessons,...Object.values(pairs)]){
+   assert.match(phrase,/^[^\[]*\[.+\][^\]]*$/)
+   assert.ok(verses[ref].text.includes(phrase.replace(/[\[\]]/g,'')),ref)
+ }
+})
+test('Materi memiliki kelompok, sebab, dan cara membaca',()=>{
+ for(const l of lessons)assert.ok(groups[l.group]&&l.cause&&l.read)
+})
+test('Tiga bacaan awal dengan semua huruf berikutnya',()=>{
+ for(const f of ['ن','م','تنوين'])for(const c of 'ءبتثجحخدذرزسشصضطظعغفقكلمنهوي')assert.ok(pairs[f+c])
+})
+test('Berkas audio ayat dan harakat tersedia',()=>{
+ for(const {file} of Object.values(verses))assert.ok(fs.statSync('public/audio/'+file).size>1000)
+ for(const c of 'ءبتثجحخدذرزسشصضطظعغفقكلمنهوي')for(const m of 'َُِ')assert.ok(fs.statSync('public/huruf/'+c+m+'.mp3').size>1000)
+})
+test('Penggalan pilot nun sukun ditemukan di ayatnya (urutan harakat dinormalkan)',()=>{
+ const nfc=s=>s.normalize('NFC')
+ const extra=[['96.2','مِ[نْ عَ]لَقٍ'],['99.7','فَمَ[نْ يَ]عْمَلْ'],['2.5','مِ[نْ رَ]بِّهِمْ'],['92.8','مَ[نْ بَ]خِلَ'],['113.2','مِ[نْ شَ]رِّ']]
+ const items=[...Object.entries(pairs).filter(([k])=>k[0]==='ن'||k.startsWith('تنوين')).map(([,v])=>[v.ref,v.phrase]),...extra]
+ for(const [ref,phrase] of items)assert.ok(nfc(verses[ref].text).includes(nfc(phrase.replace(/[\[\]]/g,''))),ref)
+})
+test('Setiap materi punya jenis animasi, timestamp, dan penggalan yang ditemukan di ayatnya',()=>{
+ const nfc=s=>s.normalize('NFC')
+ assert.equal(shown.length,59)
+ assert.equal(babs.length,11)
+ for(const l of shown){
+   assert.ok(l.kind&&l.color&&l.slug,l.title)
+   assert.ok(timing[l.ref],'timestamp '+l.ref)
+   assert.ok(nfc(verses[l.ref].text).includes(nfc(l.phrase.replace(/[\[\]]/g,''))),l.title)
+ }
+ assert.equal(new Set(shown.map(l=>l.slug)).size,59)
+})

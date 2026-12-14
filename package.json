@@ -1,0 +1,21 @@
+{
+  "name": "tajwid",
+  "version": "1.0.0",
+  "description": "Simulasi tajwid untuk siswa MTs",
+  "scripts": {
+    "dev": "astro",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test src/check.test.js",
+    "timing": "node scripts/ambil-timing.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "astro": "^7.5.1",
+    "gsap": "^3.15.1"
+  },
+  "private": "true"
+}

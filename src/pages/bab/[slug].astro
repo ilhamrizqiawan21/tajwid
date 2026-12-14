@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro'
+import {groups, lessonsOf} from '../../lib/lessons.js'
+
+export function getStaticPaths() {
+  return groups.map(g => ({params: {slug: g.slug}, props: {g}}))
+}
+const {g} = Astro.props
+const list = lessonsOf(g.index)
+const prev = groups[g.index - 1], next = groups[g.index + 1]
+const wheel = {1: ['nun', 'ش'], 2: ['mim', 'ب'], 3: ['al', 'ش']}[g.index]
+const quizKind = g.index === 1 ? 'nun' : g.index === 2 ? 'mim' : [3, 4, 5, 6, 7, 9].includes(g.index) ? 'bab' : null
+const letterRow = s => [...s.replace(/\s/g, '')].reduce((a, ch) => /[ً-ْ]/.test(ch) && a.length ? (a[a.length - 1] += ch, a) : (a.push(ch), a), [])
+---
+<Base title={`${g.name} · Tajwid Interaktif`} description={g.intro} group={g.index}>
+  <section class="bab-hero" style={`--g:${g.hue}`}>
+    <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+    <div class="bab-glyph" lang="ar" aria-hidden="true">{g.glyph}</div>
+    <h1>{g.name}</h1>
+    <p class="lead">{g.intro}</p>
+    <nav class="toc" aria-label="Materi di bab ini">
+      {list.map(l => <a href={`#${l.slug}`} data-i={l.index} style={`--c:${l.color}`}>{l.title}</a>)}
+    </nav>
+  </section>
+
+  {g.index === 1 && (
+    <section class="tanwin" aria-labelledby="t-tanwin">
+      <div class="copy">
+        <h2 id="t-tanwin">Tanwin adalah nun yang bersembunyi</h2>
+        <p>Dua harakat di akhir kata sebenarnya dibaca dengan bunyi nun mati. Karena itu hukum tanwin sama persis dengan hukum <span lang="ar" class="ar-inline">نْ</span>.</p>
+        <div class="choose" role="group" aria-label="Pilih tanwin">
+          <button data-tanwin="0">Fathatain</button><button data-tanwin="1">Kasratain</button><button data-tanwin="2">Dammatain</button>
+        </div>
+      </div>
+      <div class="tanwin-demo" aria-live="polite">
+        <div class="word" lang="ar" dir="rtl"></div><div class="equals" aria-hidden="true">=</div><div class="word" lang="ar" dir="rtl"></div>
+        <p class="read"></p>
+      </div>
+    </section>
+  )}
+
+  {wheel && (
+    <section class="wheel-sec" aria-labelledby="t-roda">
+      <h2 id="t-roda">Roda huruf</h2>
+      <p class="lead">Ketuk satu huruf. Warnanya menunjukkan hukum yang berlaku bila huruf itu datang sesudahnya.</p>
+      <div data-wheel={wheel[0]} data-start={wheel[1]}></div>
+    </section>
+  )}
+
+  <section class="rules" aria-label="Materi">
+    {list.map(l => (
+      <article class="rule" id={l.slug} data-lesson={l.index} style={`--c:${l.color}`}>
+        <div class="copy">
+          <h2>{l.title}</h2>
+          {l.idea && <p class="idea">{l.idea}</p>}
+          <p class="story">{l.cause}</p>
+          <p class="how">{l.read}</p>
+          {l.letters && <div class="trigger" lang="ar" aria-label="Huruf pemicu">{letterRow(l.letters).map(c => <span>{c}</span>)}</div>}
+          {l.note && <p class="extra-note">{l.note}</p>}
+          {l.extra && <div class="choose places" role="group" aria-label="Tempat lain">{l.extra.map(([r, p]) => <button data-extra={p} data-ref={r}>{`QS ${r.replace('.', ':')}`}</button>)}</div>}
+        </div>
+        <div class="stage"><div class="scene-box"></div><div class="player"></div></div>
+      </article>
+    ))}
+  </section>
+
+  {quizKind && (
+    <section class="game" aria-labelledby="t-main">
+      <h2 id="t-main">Tebak hukumnya</h2>
+      <p class="lead">Lihat bagian yang menyala emas, lalu pilih hukumnya. Benar atau salah, kamu akan mendengar bacaannya.</p>
+      <div class="card" data-quiz={quizKind}></div>
+    </section>
+  )}
+
+  <nav class="pager" aria-label="Bab lain">
+    {prev ? <a href={`/bab/${prev.slug}/`} rel="prev"><small>Bab sebelumnya</small>{prev.name}</a> : <span></span>}
+    {next ? <a href={`/bab/${next.slug}/`} rel="next" class="nx"><small>Bab berikutnya</small>{next.name}</a> : <a href="/bedah-ayat/" class="nx"><small>Lanjut berlatih</small>Bedah Ayat</a>}
+  </nav>
+  <script>import '../../lib/bab.js'</script>
+</Base>

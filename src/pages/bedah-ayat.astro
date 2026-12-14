@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Bedah Ayat · Tajwid Interaktif" description="Dengarkan Al-Fatihah, Al-Ikhlas, dan Al-Falaq kata demi kata, lalu lihat hukum tajwid setiap kata.">
+  <section class="bedah">
+    <h1>Bedah Ayat</h1>
+    <p class="lead">Putar ayatnya untuk mendengar kata demi kata menyala. Ketuk satu kata untuk mendengarnya sendirian dan melihat hukum tajwidnya.</p>
+    <div class="choose surahs" role="group" aria-label="Pilih surah">
+      <button data-surah="1">Al-Fatihah</button><button data-surah="112">Al-Ikhlas</button><button data-surah="113">Al-Falaq</button>
+    </div>
+    <ol class="ayat"></ol>
+    <div class="finding" aria-live="polite"></div>
+  </section>
+  <script>import '../lib/bedah.js'</script>
+</Base>
