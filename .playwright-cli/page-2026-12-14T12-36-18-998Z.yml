@@ -1,0 +1,146 @@
+- generic [active] [ref=f1e1]:
+  - link "Langsung ke isi" [ref=f1e2] [cursor=pointer]:
+    - /url: "#isi"
+  - banner [ref=f1e3]:
+    - link "Tajwid" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+    - navigation "Navigasi utama" [ref=f1e5]:
+      - link "Makharijul" [ref=f1e6] [cursor=pointer]:
+        - /url: /#makharij
+      - link "Tajwid" [ref=f1e7] [cursor=pointer]:
+        - /url: /#tajwid
+    - button "Suara" [pressed] [ref=f1e8] [cursor=pointer]
+  - main [ref=f1e9]:
+    - region "Lihat bunyinya, dengar bacaannya" [ref=f1e10]:
+      - generic [aria-hidden] [ref=f1e11]:
+        - generic [ref=f1e19]: ء
+        - generic [ref=f1e20]: ب
+        - generic [ref=f1e21]: ت
+        - generic [ref=f1e22]: ث
+        - generic [ref=f1e23]: ج
+        - generic [ref=f1e24]: ح
+        - generic [ref=f1e25]: خ
+        - generic [ref=f1e26]: د
+        - generic [ref=f1e27]: ذ
+        - generic [ref=f1e28]: ر
+        - generic [ref=f1e29]: ز
+        - generic [ref=f1e30]: س
+        - generic [ref=f1e31]: ش
+        - generic [ref=f1e32]: ص
+        - generic [ref=f1e33]: ض
+        - generic [ref=f1e34]: ط
+        - generic [ref=f1e35]: ظ
+        - generic [ref=f1e36]: ع
+        - generic [ref=f1e37]: غ
+        - generic [ref=f1e38]: ف
+        - generic [ref=f1e39]: ق
+        - generic [ref=f1e40]: ك
+        - generic [ref=f1e41]: ل
+        - generic [ref=f1e42]: م
+        - generic [ref=f1e43]: ن
+        - generic [ref=f1e44]: ه
+        - generic [ref=f1e45]: و
+        - generic [ref=f1e46]: ي
+        - generic [ref=f1e47]: نْ
+      - generic [ref=f1e49]:
+        - heading "Lihat bunyinya, dengar bacaannya" [level=1] [ref=f1e50]: Lihat bunyinya,dengar bacaannya
+        - paragraph [ref=f1e51]: Lihat bagaimana nun melebur, huruf memantul, dan vokal memanjang, lalu dengar langsung dari potongan tilawahnya.
+        - generic [ref=f1e52]:
+          - link "Makharijul Huruf" [ref=f1e53] [cursor=pointer]:
+            - /url: "#makharij"
+          - link "Tajwid" [ref=f1e54] [cursor=pointer]:
+            - /url: "#tajwid"
+    - region "Makharijul Huruf" [ref=f1e55]:
+      - heading "Makharijul Huruf" [level=2] [ref=f1e56]
+      - paragraph [ref=f1e57]: Dari mana setiap huruf keluar, bagaimana harakat dibaca, dan seperti apa sifat bunyinya.
+      - list [ref=f1e58]:
+        - listitem [ref=f1e59]:
+          - link "Makharijul huruf Sebelum hukum bacaan, kenali dulu dari mana tiap huruf keluar, tanda bacanya, dan sifat bunyinya. 3 materi" [ref=f1e60] [cursor=pointer]:
+            - /url: /bab/huruf-dan-harakat/
+            - generic [aria-hidden] [ref=f1e61]: ح
+            - generic [ref=f1e62]: Makharijul huruf
+            - generic [ref=f1e63]: Sebelum hukum bacaan, kenali dulu dari mana tiap huruf keluar, tanda bacanya, dan sifat bunyinya.
+            - generic [ref=f1e64]: 3 materi
+    - region "Tajwid" [ref=f1e70]:
+      - heading "Tajwid" [level=2] [ref=f1e71]
+      - paragraph [ref=f1e72]: Sepuluh bab hukum bacaan. Bintang emas menandai materi yang sudah kamu buka.
+      - list [ref=f1e73]:
+        - listitem [ref=f1e74]:
+          - link "Nun sukun dan tanwin Nun mati dan tanwin berubah bunyi tergantung huruf yang datang sesudahnya. Ada lima cara membacanya. 6 materi" [ref=f1e75] [cursor=pointer]:
+            - /url: /bab/nun-sukun-dan-tanwin/
+            - generic [aria-hidden] [ref=f1e76]: نْ
+            - generic [ref=f1e77]: Nun sukun dan tanwin
+            - generic [ref=f1e78]: Nun mati dan tanwin berubah bunyi tergantung huruf yang datang sesudahnya. Ada lima cara membacanya.
+            - generic [ref=f1e79]: 6 materi
+        - listitem [ref=f1e88]:
+          - link "Mim sukun dan ghunnah Mim mati dibaca dengan bibir. Hukumnya hanya tiga, dan dengung muncul pada mim serta nun bertasydid. 4 materi" [ref=f1e89] [cursor=pointer]:
+            - /url: /bab/mim-sukun-dan-ghunnah/
+            - generic [aria-hidden] [ref=f1e90]: مْ
+            - generic [ref=f1e91]: Mim sukun dan ghunnah
+            - generic [ref=f1e92]: Mim mati dibaca dengan bibir. Hukumnya hanya tiga, dan dengung muncul pada mim serta nun bertasydid.
+            - generic [ref=f1e93]: 4 materi
+        - listitem [ref=f1e100]:
+          - link "Lam dan ra Lam bisa lebur atau jelas, tipis atau tebal. Ra bisa tebal atau tipis. Semuanya ditentukan huruf dan harakat di sekitarnya. 7 materi" [ref=f1e101] [cursor=pointer]:
+            - /url: /bab/lam-dan-ra/
+            - generic [aria-hidden] [ref=f1e102]: ر
+            - generic [ref=f1e103]: Lam dan ra
+            - generic [ref=f1e104]: Lam bisa lebur atau jelas, tipis atau tebal. Ra bisa tebal atau tipis. Semuanya ditentukan huruf dan harakat di sekitarnya.
+            - generic [ref=f1e105]: 7 materi
+        - listitem [ref=f1e115]:
+          - 'link "Qalqalah Lima huruf ini memantul ketika mati: ق ط ب ج د. Pantulannya kecil di tengah bacaan, lebih kuat saat berhenti. 2 materi" [ref=f1e116] [cursor=pointer]':
+            - /url: /bab/qalqalah/
+            - generic [aria-hidden] [ref=f1e117]: د
+            - generic [ref=f1e118]: Qalqalah
+            - generic [ref=f1e119]: "Lima huruf ini memantul ketika mati: ق ط ب ج د. Pantulannya kecil di tengah bacaan, lebih kuat saat berhenti."
+            - generic [ref=f1e120]: 2 materi
+        - listitem [ref=f1e125]:
+          - link "Pertemuan dua huruf Ketika dua huruf bertemu, kedekatan tempat keluarnya menentukan apakah keduanya dilebur atau dibaca jelas. 4 materi" [ref=f1e126] [cursor=pointer]:
+            - /url: /bab/pertemuan-dua-huruf/
+            - generic [aria-hidden] [ref=f1e127]: بّ
+            - generic [ref=f1e128]: Pertemuan dua huruf
+            - generic [ref=f1e129]: Ketika dua huruf bertemu, kedekatan tempat keluarnya menentukan apakah keduanya dilebur atau dibaca jelas.
+            - generic [ref=f1e130]: 4 materi
+        - listitem [ref=f1e137]:
+          - 'link "Mad asli dan far’i Mad berarti memanjangkan. Panjangnya dihitung dengan ketukan harakat: dua, empat, lima, atau enam. 11 materi" [ref=f1e138] [cursor=pointer]':
+            - /url: /bab/mad-asli-dan-fari/
+            - generic [aria-hidden] [ref=f1e139]: آ
+            - generic [ref=f1e140]: Mad asli dan far’i
+            - generic [ref=f1e141]: "Mad berarti memanjangkan. Panjangnya dihitung dengan ketukan harakat: dua, empat, lima, atau enam."
+            - generic [ref=f1e142]: 11 materi
+        - listitem [ref=f1e156]:
+          - link "Mad lazim Mad lazim selalu dibaca enam harakat, karena huruf mad bertemu sukun asli atau tasydid. 4 materi" [ref=f1e157] [cursor=pointer]:
+            - /url: /bab/mad-lazim/
+            - generic [aria-hidden] [ref=f1e158]: الٓمٓ
+            - generic [ref=f1e159]: Mad lazim
+            - generic [ref=f1e160]: Mad lazim selalu dibaca enam harakat, karena huruf mad bertemu sukun asli atau tasydid.
+            - generic [ref=f1e161]: 4 materi
+        - listitem [ref=f1e168]:
+          - link "Waqaf dan ibtida Di mana berhenti dan dari mana memulai lagi ikut menjaga makna. Akhir kata juga berubah bunyi ketika berhenti. 5 materi" [ref=f1e169] [cursor=pointer]:
+            - /url: /bab/waqaf-dan-ibtida/
+            - generic [aria-hidden] [ref=f1e170]: قلى
+            - generic [ref=f1e171]: Waqaf dan ibtida
+            - generic [ref=f1e172]: Di mana berhenti dan dari mana memulai lagi ikut menjaga makna. Akhir kata juga berubah bunyi ketika berhenti.
+            - generic [ref=f1e173]: 5 materi
+        - listitem [ref=f1e181]:
+          - link "Bacaan gharib Bacaan gharib adalah cara baca khusus pada lafaz tertentu. Jumlahnya sedikit, jadi hafalkan tempatnya. 7 materi" [ref=f1e182] [cursor=pointer]:
+            - /url: /bab/bacaan-gharib/
+            - generic [aria-hidden] [ref=f1e183]: ءَأَ
+            - generic [ref=f1e184]: Bacaan gharib
+            - generic [ref=f1e185]: Bacaan gharib adalah cara baca khusus pada lafaz tertentu. Jumlahnya sedikit, jadi hafalkan tempatnya.
+            - generic [ref=f1e186]: 7 materi
+        - listitem [ref=f1e196]:
+          - 'link "Awal dan sambung bacaan Cara memulai bacaan, memindah surah, dan menyambung kata: kapan hamzah terdengar dan kapan harakat ditambahkan. 6 materi" [ref=f1e197] [cursor=pointer]':
+            - /url: /bab/awal-dan-sambung-bacaan/
+            - generic [aria-hidden] [ref=f1e198]: ٱ
+            - generic [ref=f1e199]: Awal dan sambung bacaan
+            - generic [ref=f1e200]: "Cara memulai bacaan, memindah surah, dan menyambung kata: kapan hamzah terdengar dan kapan harakat ditambahkan."
+            - generic [ref=f1e201]: 6 materi
+    - region "Bedah Ayat" [ref=f1e210]:
+      - generic [ref=f1e211]:
+        - heading "Bedah Ayat" [level=2] [ref=f1e212]
+        - paragraph [ref=f1e213]: Dengarkan Al-Fatihah, Al-Ikhlas, dan Al-Falaq kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat hukum tajwidnya.
+        - link "Buka Bedah Ayat" [ref=f1e214] [cursor=pointer]:
+          - /url: /bedah-ayat/
+      - generic [aria-hidden] [ref=f1e215]: قُلْ هُوَ اللَّهُ أَحَدٌ
+  - contentinfo [ref=f1e216]:
+    - paragraph [ref=f1e217]: Tilawah Misyari Rasyid Alafasy (EveryAyah). Waktu per kata dari Quran.com. Teks ayat dari Al Quran Cloud.

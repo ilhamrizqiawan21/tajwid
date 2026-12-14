@@ -1,0 +1,113 @@
+- generic [active] [ref=e1]:
+  - link "Langsung ke isi" [ref=e2] [cursor=pointer]:
+    - /url: "#isi"
+  - banner [ref=e3]:
+    - link "Tajwid Interaktif" [ref=e4] [cursor=pointer]:
+      - /url: /
+    - navigation "Navigasi utama" [ref=e5]:
+      - link "Makharij ul huruf" [ref=e6] [cursor=pointer]:
+        - /url: /#makharij
+        - text: Makharij
+        - generic [ref=e7]: ul huruf
+      - link "Tajwid" [ref=e8] [cursor=pointer]:
+        - /url: /#tajwid
+      - link "Bedah Ayat" [ref=e9] [cursor=pointer]:
+        - /url: /bedah-ayat/
+    - generic [ref=e10]:
+      - button "Tema gelap, aktifkan mode terang" [ref=e11] [cursor=pointer]:
+        - generic [ref=e14]: Gelap
+      - button "Suara" [pressed] [ref=e15] [cursor=pointer]
+  - main [ref=e16]:
+    - generic [ref=e17]:
+      - heading "Bedah Ayat" [level=1] [ref=e18]
+      - paragraph [ref=e19]: Putar surah atau ayat untuk mengikuti bacaan kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat semua hukum tajwid yang berlaku.
+      - generic [ref=e20]:
+        - group "Pilih surah" [ref=e21]:
+          - button "Al-Fatihah" [pressed] [ref=e22] [cursor=pointer]
+          - button "Al-Ikhlas" [ref=e23] [cursor=pointer]
+          - button "Al-Falaq" [ref=e24] [cursor=pointer]
+        - generic [ref=e25]:
+          - button "Putar surah" [ref=e26] [cursor=pointer]
+          - button "Lambat 0,75×" [ref=e27] [cursor=pointer]
+          - button "Penanda warna" [pressed] [ref=e28] [cursor=pointer]
+      - group "Sorot hukum pada surah" [ref=e29]:
+        - button "Semua hukum" [pressed] [ref=e30] [cursor=pointer]
+        - button "Harakat" [ref=e31] [cursor=pointer]
+        - button "Lam Lafaz Allah" [ref=e33] [cursor=pointer]
+        - button "Alif Lam Syamsiyah" [ref=e35] [cursor=pointer]
+        - button "Ra Tafkhim" [ref=e37] [cursor=pointer]
+        - button "Mad Thabi’i" [ref=e39] [cursor=pointer]
+        - button "Mad Aridh Lissukun" [ref=e41] [cursor=pointer]
+        - button "Alif Lam Qamariyah" [ref=e43] [cursor=pointer]
+        - button "Mad Layyin" [ref=e45] [cursor=pointer]
+        - button "Hamzah Qatha’" [ref=e47] [cursor=pointer]
+        - button "Makharijul Huruf" [ref=e49] [cursor=pointer]
+        - button "Hamzah Wasal" [ref=e51] [cursor=pointer]
+        - button "Tafkhim dan Tarqiq" [ref=e53] [cursor=pointer]
+        - button "Izhar Halqi" [ref=e55] [cursor=pointer]
+        - button "Izhar Syafawi" [ref=e57] [cursor=pointer]
+        - button "Ra Tarqiq" [ref=e59] [cursor=pointer]
+        - button "Pertemuan Dua Sukun" [ref=e61] [cursor=pointer]
+        - button "Mad Lazim Kilmi Mutsaqqal" [ref=e63] [cursor=pointer]
+      - status [ref=e65]
+      - list [ref=e66]:
+        - listitem [ref=e67]:
+          - generic [ref=e68]:
+            - button "بِسْمِ" [ref=e69] [cursor=pointer]
+            - button "اللَّهِ" [ref=e70] [cursor=pointer]
+            - button "الرَّحْمَٰنِ" [ref=e71] [cursor=pointer]
+            - button "الرَّحِيمِ" [ref=e72] [cursor=pointer]
+            - generic [ref=e73]: ١
+          - button "Putar ayat 1" [ref=e74] [cursor=pointer]
+        - listitem [ref=e75]:
+          - generic [ref=e76]:
+            - button "الْحَمْدُ" [ref=e77] [cursor=pointer]
+            - button "لِلَّهِ" [ref=e78] [cursor=pointer]
+            - button "رَبِّ" [ref=e79] [cursor=pointer]
+            - button "الْعَالَمِينَ" [ref=e80] [cursor=pointer]
+            - generic [ref=e81]: ٢
+          - button "Putar ayat 2" [ref=e82] [cursor=pointer]
+        - listitem [ref=e83]:
+          - generic [ref=e84]:
+            - button "الرَّحْمَٰنِ" [ref=e85] [cursor=pointer]
+            - button "الرَّحِيمِ" [ref=e86] [cursor=pointer]
+            - generic [ref=e87]: ٣
+          - button "Putar ayat 3" [ref=e88] [cursor=pointer]
+        - listitem [ref=e89]:
+          - generic [ref=e90]:
+            - button "مَالِكِ" [ref=e91] [cursor=pointer]
+            - button "يَوْمِ" [ref=e92] [cursor=pointer]
+            - button "الدِّينِ" [ref=e93] [cursor=pointer]
+            - generic [ref=e94]: ٤
+          - button "Putar ayat 4" [ref=e95] [cursor=pointer]
+        - listitem [ref=e96]:
+          - generic [ref=e97]:
+            - button "إِيَّاكَ" [ref=e98] [cursor=pointer]
+            - button "نَعْبُدُ" [ref=e99] [cursor=pointer]
+            - button "وَإِيَّاكَ" [ref=e100] [cursor=pointer]
+            - button "نَسْتَعِينُ" [ref=e101] [cursor=pointer]
+            - generic [ref=e102]: ٥
+          - button "Putar ayat 5" [ref=e103] [cursor=pointer]
+        - listitem [ref=e104]:
+          - generic [ref=e105]:
+            - button "اهْدِنَا" [ref=e106] [cursor=pointer]
+            - button "الصِّرَاطَ" [ref=e107] [cursor=pointer]
+            - button "الْمُسْتَقِيمَ" [ref=e108] [cursor=pointer]
+            - generic [ref=e109]: ٦
+          - button "Putar ayat 6" [ref=e110] [cursor=pointer]
+        - listitem [ref=e111]:
+          - generic [ref=e112]:
+            - button "صِرَاطَ" [ref=e113] [cursor=pointer]
+            - button "الَّذِينَ" [ref=e114] [cursor=pointer]
+            - button "أَنْعَمْتَ" [ref=e115] [cursor=pointer]
+            - button "عَلَيْهِمْ" [ref=e116] [cursor=pointer]
+            - button "غَيْرِ" [ref=e117] [cursor=pointer]
+            - button "الْمَغْضُوبِ" [ref=e118] [cursor=pointer]
+            - button "عَلَيْهِمْ" [ref=e119] [cursor=pointer]
+            - button "وَلَا" [ref=e120] [cursor=pointer]
+            - button "الضَّالِّينَ" [ref=e121] [cursor=pointer]
+            - generic [ref=e122]: ٧
+          - button "Putar ayat 7" [ref=e123] [cursor=pointer]
+      - paragraph [ref=e125]: Ketuk salah satu kata pada ayat untuk mendengar bacaannya dan melihat semua hukum tajwidnya.
+  - contentinfo [ref=e126]:
+    - paragraph [ref=e127]: Tilawah Misyari Rasyid Alafasy (EveryAyah). Waktu per kata dari Quran.com. Teks ayat dari Al Quran Cloud.

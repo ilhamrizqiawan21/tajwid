@@ -1,0 +1,84 @@
+- generic [ref=e556]:
+  - link "Langsung ke isi" [ref=e557] [cursor=pointer]:
+    - /url: "#isi"
+  - banner [ref=e3]:
+    - link "Tajwid Interaktif" [ref=e4] [cursor=pointer]:
+      - /url: /
+    - navigation "Navigasi utama" [ref=e5]:
+      - link "Makharijul huruf" [ref=e6] [cursor=pointer]:
+        - /url: /#makharij
+      - link "Tajwid" [ref=e7] [cursor=pointer]:
+        - /url: /#tajwid
+      - link "Bedah Ayat" [active] [ref=e8] [cursor=pointer]:
+        - /url: /bedah-ayat/
+    - button "Suara" [pressed] [ref=e9] [cursor=pointer]
+  - main [ref=e558]:
+    - generic [ref=e559]:
+      - heading "Bedah Ayat" [level=1] [ref=e560]
+      - paragraph [ref=e561]: Putar ayatnya untuk mengikuti bacaan kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat hukum tajwidnya.
+      - group "Pilih surah" [ref=e562]:
+        - button "Al-Fatihah" [pressed] [ref=e563] [cursor=pointer]
+        - button "Al-Ikhlas" [ref=e564] [cursor=pointer]
+        - button "Al-Falaq" [ref=e565] [cursor=pointer]
+      - list [ref=e566]:
+        - listitem [ref=e567]:
+          - generic [ref=e568]:
+            - button "بِسْمِ" [ref=e569] [cursor=pointer]
+            - button "اللَّهِ" [ref=e570] [cursor=pointer]
+            - button "الرَّحْمَٰنِ" [ref=e571] [cursor=pointer]
+            - button "الرَّحِيمِ" [ref=e572] [cursor=pointer]
+            - generic [ref=e573]: ١
+          - button "Putar ayat 1" [ref=e574] [cursor=pointer]
+        - listitem [ref=e575]:
+          - generic [ref=e576]:
+            - button "الْحَمْدُ" [ref=e577] [cursor=pointer]
+            - button "لِلَّهِ" [ref=e578] [cursor=pointer]
+            - button "رَبِّ" [ref=e579] [cursor=pointer]
+            - button "الْعَالَمِينَ" [ref=e580] [cursor=pointer]
+            - generic [ref=e581]: ٢
+          - button "Putar ayat 2" [ref=e582] [cursor=pointer]
+        - listitem [ref=e583]:
+          - generic [ref=e584]:
+            - button "الرَّحْمَٰنِ" [ref=e585] [cursor=pointer]
+            - button "الرَّحِيمِ" [ref=e586] [cursor=pointer]
+            - generic [ref=e587]: ٣
+          - button "Putar ayat 3" [ref=e588] [cursor=pointer]
+        - listitem [ref=e589]:
+          - generic [ref=e590]:
+            - button "مَالِكِ" [ref=e591] [cursor=pointer]
+            - button "يَوْمِ" [ref=e592] [cursor=pointer]
+            - button "الدِّينِ" [ref=e593] [cursor=pointer]
+            - generic [ref=e594]: ٤
+          - button "Putar ayat 4" [ref=e595] [cursor=pointer]
+        - listitem [ref=e596]:
+          - generic [ref=e597]:
+            - button "إِيَّاكَ" [ref=e598] [cursor=pointer]
+            - button "نَعْبُدُ" [ref=e599] [cursor=pointer]
+            - button "وَإِيَّاكَ" [ref=e600] [cursor=pointer]
+            - button "نَسْتَعِينُ" [ref=e601] [cursor=pointer]
+            - generic [ref=e602]: ٥
+          - button "Putar ayat 5" [ref=e603] [cursor=pointer]
+        - listitem [ref=e604]:
+          - generic [ref=e605]:
+            - button "اهْدِنَا" [ref=e606] [cursor=pointer]
+            - button "الصِّرَاطَ" [ref=e607] [cursor=pointer]
+            - button "الْمُسْتَقِيمَ" [ref=e608] [cursor=pointer]
+            - generic [ref=e609]: ٦
+          - button "Putar ayat 6" [ref=e610] [cursor=pointer]
+        - listitem [ref=e611]:
+          - generic [ref=e612]:
+            - button "صِرَاطَ" [ref=e613] [cursor=pointer]
+            - button "الَّذِينَ" [ref=e614] [cursor=pointer]
+            - button "أَنْعَمْتَ" [ref=e615] [cursor=pointer]
+            - button "عَلَيْهِمْ" [ref=e616] [cursor=pointer]
+            - button "غَيْرِ" [ref=e617] [cursor=pointer]
+            - button "الْمَغْضُوبِ" [ref=e618] [cursor=pointer]
+            - button "عَلَيْهِمْ" [ref=e619] [cursor=pointer]
+            - button "وَلَا" [ref=e620] [cursor=pointer]
+            - button "الضَّالِّينَ" [ref=e621] [cursor=pointer]
+            - generic [ref=e622]: ٧
+          - button "Putar ayat 7" [ref=e623] [cursor=pointer]
+      - paragraph [ref=e625]: Ketuk salah satu kata pada ayat untuk melihat hukum tajwidnya.
+  - contentinfo [ref=e626]:
+    - paragraph [ref=e627]: Tilawah Misyari Rasyid Alafasy (EveryAyah). Waktu per kata dari Quran.com. Teks ayat dari Al Quran Cloud.
+  - generic [ref=e628]: Bedah Ayat Al-Fatihah · Tajwid Interaktif

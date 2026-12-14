@@ -38,13 +38,17 @@ const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch
 const SUN_SVG = '<circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2m12.8-5.3-1.4 1.4m-7.8 7.8-1.4 1.4m9.2 0-1.4-1.4m-7.8-7.8-1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
 const MOON_SVG = '<path d="M13.8 12.9A6.2 6.2 0 0 1 7.1 6.2c0-.9.2-1.8.6-2.6a6.8 6.8 0 1 0 8.7 8.7c-.8.4-1.7.6-2.6.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
 
-function applyTheme(mode) {
-  const light = mode === 'light'
-  const root = document.documentElement
+function setDocumentTheme(doc, light) {
+  const root = doc.documentElement
   if (light) root.dataset.theme = 'light'
   else delete root.dataset.theme
-  const meta = $('#theme-meta')
+  const meta = $('#theme-meta', doc)
   if (meta) meta.content = light ? '#f7f9fc' : '#10204a'
+}
+
+function applyTheme(mode) {
+  const light = mode === 'light'
+  setDocumentTheme(document, light)
   const tb = $('#theme')
   if (tb) {
     tb.setAttribute('aria-pressed', light)
@@ -178,7 +182,8 @@ document.addEventListener('click', e => {
   }
 }, true)
 
-document.addEventListener('astro:before-swap', () => {
+document.addEventListener('astro:before-swap', event => {
+  setDocumentTheme(event.newDocument, document.documentElement.dataset.theme === 'light')
   navigated = true
   cancelAnimationFrame(scrollRaf)
   runCleanups()
@@ -309,15 +314,27 @@ export function orbit(box, glyphs, colorOf, isVisible = () => true) {
   const draw = () => {
     const R = box.offsetWidth / 2
     if (!R) return
+    const daylight = document.documentElement.dataset.theme === 'light'
     els.forEach((g, i) => {
       const a = spin + i / els.length * Math.PI * 2, depth = (Math.cos(a) + 1) / 2
-      gsap.set(g, {x: Math.sin(a) * R, y: Math.cos(a) * R * .3, scale: .5 + .7 * depth, opacity: .18 + .82 * depth, zIndex: Math.round(depth * 100)})
+      gsap.set(g, {
+        x: Math.sin(a) * R,
+        y: Math.cos(a) * R * (daylight ? .97 : .3),
+        scale: daylight ? .8 + .22 * depth : .5 + .7 * depth,
+        opacity: daylight ? 1 : .18 + .82 * depth,
+        zIndex: Math.round(depth * 100)
+      })
     })
   }
   draw(); addEventListener('resize', draw)
   const tick = () => { if (isVisible()) { spin -= .0022; draw() } }
   if (!reduce) gsap.ticker.add(tick)
-  onCleanup(() => { removeEventListener('resize', draw); gsap.ticker.remove(tick) })
+  themeBtn?.addEventListener('click', draw)
+  onCleanup(() => {
+    removeEventListener('resize', draw)
+    themeBtn?.removeEventListener('click', draw)
+    gsap.ticker.remove(tick)
+  })
 }
 
 /* Kemiringan bintang girih mengikuti penunjuk */

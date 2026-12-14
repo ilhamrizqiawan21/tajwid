@@ -1,0 +1,141 @@
+- generic [ref=f4e1]:
+  - link "Langsung ke isi" [ref=f4e2] [cursor=pointer]:
+    - /url: "#isi"
+  - banner [ref=f4e3]:
+    - link "Tajwid Interaktif" [ref=f4e4] [cursor=pointer]:
+      - /url: /
+    - navigation "Navigasi utama" [ref=f4e5]:
+      - link "Makharij ul huruf" [ref=f4e6] [cursor=pointer]:
+        - /url: /#makharij
+        - text: Makharij
+        - generic [ref=f4e7]: ul huruf
+      - link "Tajwid" [ref=f4e8] [cursor=pointer]:
+        - /url: /#tajwid
+      - link "Bedah Ayat" [ref=f4e9] [cursor=pointer]:
+        - /url: /bedah-ayat/
+    - generic [ref=f4e10]:
+      - button "Tema gelap, aktifkan mode terang" [ref=f4e11] [cursor=pointer]:
+        - generic [ref=f4e14]: Gelap
+      - button "Suara" [pressed] [ref=f4e15] [cursor=pointer]
+  - main [ref=f4e16]:
+    - generic [ref=f4e17]:
+      - heading "Bedah Ayat" [level=1] [ref=f4e18]
+      - paragraph [ref=f4e19]: Putar surah atau ayat untuk mengikuti bacaan kata demi kata. Ketuk satu kata untuk mendengarnya sendirian dan melihat semua hukum tajwid yang berlaku.
+      - generic [ref=f4e20]:
+        - group "Pilih surah" [ref=f4e21]:
+          - button "Al-Fatihah" [pressed] [ref=f4e22] [cursor=pointer]
+          - button "Al-Ikhlas" [ref=f4e23] [cursor=pointer]
+          - button "Al-Falaq" [ref=f4e24] [cursor=pointer]
+        - generic [ref=f4e25]:
+          - button "Putar surah" [ref=f4e26] [cursor=pointer]
+          - button "Lambat 0,75×" [ref=f4e27] [cursor=pointer]
+          - button "Penanda warna" [pressed] [ref=f4e28] [cursor=pointer]
+      - group "Sorot hukum pada surah" [ref=f4e29]:
+        - button "Semua hukum" [ref=f4e30] [cursor=pointer]
+        - button "Harakat" [ref=f4e31] [cursor=pointer]
+        - button "Lam Lafaz Allah" [ref=f4e33] [cursor=pointer]
+        - button "Alif Lam Syamsiyah" [active] [pressed] [ref=f4e35] [cursor=pointer]
+        - button "Ra Tafkhim" [ref=f4e37] [cursor=pointer]
+        - button "Mad Thabi’i" [ref=f4e39] [cursor=pointer]
+        - button "Mad Aridh Lissukun" [ref=f4e41] [cursor=pointer]
+        - button "Alif Lam Qamariyah" [ref=f4e43] [cursor=pointer]
+        - button "Mad Layyin" [ref=f4e45] [cursor=pointer]
+        - button "Hamzah Qatha’" [ref=f4e47] [cursor=pointer]
+        - button "Makharijul Huruf" [ref=f4e49] [cursor=pointer]
+        - button "Hamzah Wasal" [ref=f4e51] [cursor=pointer]
+        - button "Tafkhim dan Tarqiq" [ref=f4e53] [cursor=pointer]
+        - button "Izhar Halqi" [ref=f4e55] [cursor=pointer]
+        - button "Izhar Syafawi" [ref=f4e57] [cursor=pointer]
+        - button "Ra Tarqiq" [ref=f4e59] [cursor=pointer]
+        - button "Pertemuan Dua Sukun" [ref=f4e61] [cursor=pointer]
+        - button "Mad Lazim Kilmi Mutsaqqal" [ref=f4e63] [cursor=pointer]
+      - status [ref=f4e65]: "Alif Lam Syamsiyah: 8 kata pada surah ini."
+      - list [ref=f4e66]:
+        - listitem [ref=f4e67]:
+          - generic [ref=f4e68]:
+            - button "بِسْمِ" [ref=f4e69] [cursor=pointer]
+            - button "اللَّهِ" [ref=f4e70] [cursor=pointer]
+            - button "الرَّحْمَٰنِ" [ref=f4e71] [cursor=pointer]
+            - button "الرَّحِيمِ" [ref=f4e72] [cursor=pointer]
+            - generic [ref=f4e73]: ١
+          - button "Putar ayat 1" [ref=f4e74] [cursor=pointer]
+        - listitem [ref=f4e75]:
+          - generic [ref=f4e76]:
+            - button "الْحَمْدُ" [ref=f4e77] [cursor=pointer]
+            - button "لِلَّهِ" [ref=f4e78] [cursor=pointer]
+            - button "رَبِّ" [ref=f4e79] [cursor=pointer]
+            - button "الْعَالَمِينَ" [ref=f4e80] [cursor=pointer]
+            - generic [ref=f4e81]: ٢
+          - button "Putar ayat 2" [ref=f4e82] [cursor=pointer]
+        - listitem [ref=f4e83]:
+          - generic [ref=f4e84]:
+            - button "الرَّحْمَٰنِ" [ref=f4e85] [cursor=pointer]
+            - button "الرَّحِيمِ" [ref=f4e86] [cursor=pointer]
+            - generic [ref=f4e87]: ٣
+          - button "Putar ayat 3" [ref=f4e88] [cursor=pointer]
+        - listitem [ref=f4e89]:
+          - generic [ref=f4e90]:
+            - button "مَالِكِ" [ref=f4e91] [cursor=pointer]
+            - button "يَوْمِ" [ref=f4e92] [cursor=pointer]
+            - button "الدِّينِ" [ref=f4e93] [cursor=pointer]
+            - generic [ref=f4e94]: ٤
+          - button "Putar ayat 4" [ref=f4e95] [cursor=pointer]
+        - listitem [ref=f4e96]:
+          - generic [ref=f4e97]:
+            - button "إِيَّاكَ" [ref=f4e98] [cursor=pointer]
+            - button "نَعْبُدُ" [ref=f4e99] [cursor=pointer]
+            - button "وَإِيَّاكَ" [ref=f4e100] [cursor=pointer]
+            - button "نَسْتَعِينُ" [ref=f4e101] [cursor=pointer]
+            - generic [ref=f4e102]: ٥
+          - button "Putar ayat 5" [ref=f4e103] [cursor=pointer]
+        - listitem [ref=f4e104]:
+          - generic [ref=f4e105]:
+            - button "اهْدِنَا" [ref=f4e106] [cursor=pointer]
+            - button "الصِّرَاطَ" [ref=f4e107] [cursor=pointer]
+            - button "الْمُسْتَقِيمَ" [ref=f4e108] [cursor=pointer]
+            - generic [ref=f4e109]: ٦
+          - button "Putar ayat 6" [ref=f4e110] [cursor=pointer]
+        - listitem [ref=f4e111]:
+          - generic [ref=f4e112]:
+            - button "صِرَاطَ" [ref=f4e113] [cursor=pointer]
+            - button "الَّذِينَ" [ref=f4e114] [cursor=pointer]
+            - button "أَنْعَمْتَ" [ref=f4e115] [cursor=pointer]
+            - button "عَلَيْهِمْ" [ref=f4e116] [cursor=pointer]
+            - button "غَيْرِ" [ref=f4e117] [cursor=pointer]
+            - button "الْمَغْضُوبِ" [ref=f4e118] [cursor=pointer]
+            - button "عَلَيْهِمْ" [ref=f4e119] [cursor=pointer]
+            - button "وَلَا" [ref=f4e120] [cursor=pointer]
+            - button "الضَّالِّينَ" [pressed] [ref=f4e121] [cursor=pointer]
+            - generic [ref=f4e122]: ٧
+          - button "Putar ayat 7" [ref=f4e123] [cursor=pointer]
+      - generic [ref=f4e124]:
+        - generic [ref=f4e128]:
+          - paragraph [ref=f4e129]: الضَّالِّينَ
+          - button "Dengar kata" [ref=f4e130] [cursor=pointer]
+        - list [ref=f4e131]:
+          - listitem [ref=f4e132]:
+            - generic [ref=f4e133]: Mad lazim
+            - heading "Mad Lazim Kilmi Mutsaqqal" [level=2] [ref=f4e134]
+            - paragraph [ref=f4e135]: Alif sebelum lam bertasydid dibaca enam harakat.
+            - link "Pelajari Mad Lazim Kilmi Mutsaqqal" [ref=f4e136] [cursor=pointer]:
+              - /url: /bab/mad-lazim/#mad-lazim-kilmi-mutsaqqal
+          - listitem [ref=f4e137]:
+            - generic [ref=f4e138]: Lam dan ra
+            - heading "Alif Lam Syamsiyah" [level=2] [ref=f4e139]
+            - paragraph [ref=f4e140]: Lam alif lam melebur ke dhad bertasydid.
+            - link "Pelajari Alif Lam Syamsiyah" [ref=f4e141] [cursor=pointer]:
+              - /url: /bab/lam-dan-ra/#alif-lam-syamsiyah
+          - listitem [ref=f4e142]:
+            - generic [ref=f4e143]: Lam dan ra
+            - heading "Tafkhim dan Tarqiq" [level=2] [ref=f4e144]
+            - paragraph [ref=f4e145]: Dhad diucapkan tebal.
+            - link "Pelajari Tafkhim dan Tarqiq" [ref=f4e146] [cursor=pointer]:
+              - /url: /bab/lam-dan-ra/#tafkhim-dan-tarqiq
+          - listitem [ref=f4e147]:
+            - generic [ref=f4e148]: Mad asli dan far’i
+            - heading "Mad Aridh Lissukun" [level=2] [ref=f4e149]
+            - paragraph [ref=f4e150]: Saat waqaf, ya mad sebelum nun sukun dibaca sebagai mad aridh lissukun.
+            - link "Pelajari Mad Aridh Lissukun" [ref=f4e151] [cursor=pointer]:
+              - /url: /bab/mad-asli-dan-fari/#mad-aridh-lissukun
+  - contentinfo [ref=f4e126]:
+    - paragraph [ref=f4e127]: Tilawah Misyari Rasyid Alafasy (EveryAyah). Waktu per kata dari Quran.com. Teks ayat dari Al Quran Cloud.

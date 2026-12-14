@@ -37,10 +37,19 @@ export function wheel(box) {
     ring.append(b); return b
   })
   const place = () => {
-    const R = ring.offsetWidth * .4
-    buttons.forEach((b, i) => { const a = -Math.PI / 2 - i / buttons.length * Math.PI * 2; b.style.transform = `translate(${Math.cos(a) * R}px,${Math.sin(a) * R}px)` })
+    const width = ring.offsetWidth
+    const compact = getComputedStyle(ring).getPropertyValue('--rings').trim() === '2'
+    buttons.forEach((b, i) => {
+      const inner = compact && i >= 18
+      const count = compact ? (inner ? 10 : 18) : buttons.length
+      const radius = compact ? width / 2 - (inner ? 73 : 24) : width * .4
+      const angle = -Math.PI / 2 - (inner ? i - 18 : i) / count * Math.PI * 2
+      b.style.transform = `translate(${Math.cos(angle) * radius}px,${Math.sin(angle) * radius}px)`
+    })
   }
   place(); addEventListener('resize', place)
+  const theme = document.querySelector('#theme')
+  theme?.addEventListener('click', place)
   $$('[data-mode]', box).forEach(b => b.onclick = () => { mode = b.dataset.mode; $$('[data-mode]', box).forEach(x => x.setAttribute('aria-pressed', x === b)); pick(picked, true) })
   function pick(c, run) {
     stop(); picked = c
@@ -60,7 +69,11 @@ export function wheel(box) {
     if (run) { hubTl.restart(); if (ex && sound.on) $('.play', res).click() } else hubTl.progress(1)
   }
   pick(box.dataset.start || letters[Math.floor(letters.length / 2)], false)
-  return {run: () => hubTl?.restart(), destroy: () => { removeEventListener('resize', place); hubTl?.kill() }}
+  return {run: () => hubTl?.restart(), destroy: () => {
+    removeEventListener('resize', place)
+    theme?.removeEventListener('click', place)
+    hubTl?.kill()
+  }}
 }
 
 /* ---------- Peta makhraj ---------- */

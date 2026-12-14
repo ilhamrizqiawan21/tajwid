@@ -1,0 +1,196 @@
+- generic [ref=f1e1]:
+  - link "Langsung ke isi" [ref=f1e2] [cursor=pointer]:
+    - /url: "#isi"
+  - banner [ref=f1e3]:
+    - link "Tajwid Interaktif" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+    - navigation "Navigasi utama" [ref=f1e5]:
+      - link "Makharij ul huruf" [ref=f1e6] [cursor=pointer]:
+        - /url: /#makharij
+        - text: Makharij
+        - generic [ref=f1e7]: ul huruf
+      - link "Tajwid" [ref=f1e8] [cursor=pointer]:
+        - /url: /#tajwid
+      - link "Bedah Ayat" [ref=f1e9] [cursor=pointer]:
+        - /url: /bedah-ayat/
+    - generic [ref=f1e10]:
+      - button "Tema terang, aktifkan mode gelap" [pressed] [ref=f1e11] [cursor=pointer]:
+        - generic [ref=f1e15]: Terang
+      - button "Suara" [active] [ref=f1e16] [cursor=pointer]
+  - main [ref=f1e17]:
+    - generic [ref=f1e18]:
+      - generic [aria-hidden] [ref=f1e19]: ح
+      - heading "Makharijul huruf" [level=1] [ref=f1e20]
+      - paragraph [ref=f1e21]: Sebelum hukum bacaan, kenali dulu dari mana tiap huruf keluar, tanda bacanya, dan sifat bunyinya.
+      - navigation "Materi di bab ini" [ref=f1e22]:
+        - link "Makharijul Huruf" [ref=f1e23] [cursor=pointer]:
+          - /url: "#makharijul-huruf"
+        - link "Harakat" [ref=f1e24] [cursor=pointer]:
+          - /url: "#harakat"
+        - link "Sifat Huruf" [ref=f1e25] [cursor=pointer]:
+          - /url: "#sifat-huruf"
+    - region "Materi" [ref=f1e26]:
+      - article [ref=f1e27]:
+        - generic [ref=f1e28]:
+          - heading "Makharijul Huruf" [level=2] [ref=f1e29]
+          - paragraph [ref=f1e30]: Huruf ha (ح) keluar dari tengah tenggorokan. Makhraj adalah tempat terbentuknya bunyi huruf.
+          - paragraph [ref=f1e31]: Alirkan napas melalui tenggorokan tanpa mengubah ح menjadi ه. Pilih huruf untuk melihat posisi lainnya.
+        - generic [ref=f1e32]:
+          - generic [ref=f1e34]:
+            - img "Skema alat ucap dari samping" [ref=f1e35]:
+              - 'button "Al-Jauf (rongga mulut): ا و ي" [ref=f1e41] [cursor=pointer]'
+              - 'button "Al-Halq (tenggorokan): ء ه" [ref=f1e42] [cursor=pointer]'
+              - 'button "Al-Halq (tenggorokan): ع ح" [pressed] [ref=f1e43] [cursor=pointer]'
+              - 'button "Al-Halq (tenggorokan): غ خ" [ref=f1e44] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ق" [ref=f1e45] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ك" [ref=f1e46] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ج ش ي" [ref=f1e47] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ض" [ref=f1e48] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ل" [ref=f1e49] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ن" [ref=f1e50] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ر" [ref=f1e51] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ط د ت" [ref=f1e52] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ص ز س" [ref=f1e53] [cursor=pointer]'
+              - 'button "Al-Lisan (lidah): ظ ذ ث" [ref=f1e54] [cursor=pointer]'
+              - 'button "Asy-Syafatain (bibir): ف" [ref=f1e55] [cursor=pointer]'
+              - 'button "Asy-Syafatain (bibir): ب م و" [ref=f1e56] [cursor=pointer]'
+              - 'button "Al-Khaisyum (rongga hidung): ن ّ م ّ" [ref=f1e57] [cursor=pointer]'
+            - generic [ref=f1e60]:
+              - heading "Al-Halq (tenggorokan)" [level=3] [ref=f1e61]
+              - paragraph [ref=f1e62]: ع ح
+              - paragraph [ref=f1e63]: Bagian tengah tenggorokan.
+              - generic [ref=f1e64]:
+                - button "Hamzah" [ref=f1e65] [cursor=pointer]: ء
+                - button "Ba" [ref=f1e66] [cursor=pointer]: ب
+                - button "Ta" [ref=f1e67] [cursor=pointer]: ت
+                - button "Tsa" [ref=f1e68] [cursor=pointer]: ث
+                - button "Jim" [ref=f1e69] [cursor=pointer]: ج
+                - button "Ha" [pressed] [ref=f1e70] [cursor=pointer]: ح
+                - button "Kha" [ref=f1e71] [cursor=pointer]: خ
+                - button "Dal" [ref=f1e72] [cursor=pointer]: د
+                - button "Dzal" [ref=f1e73] [cursor=pointer]: ذ
+                - button "Ra" [ref=f1e74] [cursor=pointer]: ر
+                - button "Zai" [ref=f1e75] [cursor=pointer]: ز
+                - button "Sin" [ref=f1e76] [cursor=pointer]: س
+                - button "Syin" [ref=f1e77] [cursor=pointer]: ش
+                - button "Shad" [ref=f1e78] [cursor=pointer]: ص
+                - button "Dhad" [ref=f1e79] [cursor=pointer]: ض
+                - button "Tha" [ref=f1e80] [cursor=pointer]: ط
+                - button "Zha" [ref=f1e81] [cursor=pointer]: ظ
+                - button "Ain" [ref=f1e82] [cursor=pointer]: ع
+                - button "Ghain" [ref=f1e83] [cursor=pointer]: غ
+                - button "Fa" [ref=f1e84] [cursor=pointer]: ف
+                - button "Qaf" [ref=f1e85] [cursor=pointer]: ق
+                - button "Kaf" [ref=f1e86] [cursor=pointer]: ك
+                - button "Lam" [ref=f1e87] [cursor=pointer]: ل
+                - button "Mim" [ref=f1e88] [cursor=pointer]: م
+                - button "Nun" [ref=f1e89] [cursor=pointer]: ن
+                - button "Ha" [ref=f1e90] [cursor=pointer]: ه
+                - button "Wau" [ref=f1e91] [cursor=pointer]: و
+                - button "Ya" [ref=f1e92] [cursor=pointer]: ي
+              - generic [ref=f1e93]:
+                - button "Huruf mad" [ref=f1e94] [cursor=pointer]
+                - button "Dengung" [ref=f1e95] [cursor=pointer]
+          - generic [ref=f1e96]:
+            - generic [ref=f1e97]:
+              - generic [ref=f1e98]:
+                - text: الْ
+                - mark [ref=f1e99]: حَ
+                - text: مْدُ
+              - text: لِلَّهِ رَبِّ …
+            - paragraph [ref=f1e100]: QS. Al-Fatihah 1:2
+            - generic [ref=f1e101]:
+              - button "Dengar penggalan" [ref=f1e102] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e103] [cursor=pointer]
+            - status [ref=f1e104]
+      - article [ref=f1e105]:
+        - generic [ref=f1e106]:
+          - heading "Harakat" [level=2] [ref=f1e107]
+          - paragraph [ref=f1e108]: Garis di bawah ba menandakan kasrah.
+          - paragraph [ref=f1e109]: Baca bi singkat. Ganti tanda baca di ruang latihan untuk membandingkan bunyi.
+        - generic [ref=f1e110]:
+          - generic [ref=f1e112]:
+            - generic [ref=f1e113]:
+              - generic [ref=f1e114]: بِ
+              - generic [ref=f1e115]: bi
+            - group "Harakat" [ref=f1e116]:
+              - button "Fathah" [ref=f1e117] [cursor=pointer]
+              - button "Kasrah" [pressed] [ref=f1e118] [cursor=pointer]
+              - button "Dammah" [ref=f1e119] [cursor=pointer]
+            - generic [ref=f1e120]:
+              - button "Hamzah" [ref=f1e121] [cursor=pointer]: ء
+              - button "Ba" [pressed] [ref=f1e122] [cursor=pointer]: ب
+              - button "Ta" [ref=f1e123] [cursor=pointer]: ت
+              - button "Tsa" [ref=f1e124] [cursor=pointer]: ث
+              - button "Jim" [ref=f1e125] [cursor=pointer]: ج
+              - button "Ha" [ref=f1e126] [cursor=pointer]: ح
+              - button "Kha" [ref=f1e127] [cursor=pointer]: خ
+              - button "Dal" [ref=f1e128] [cursor=pointer]: د
+              - button "Dzal" [ref=f1e129] [cursor=pointer]: ذ
+              - button "Ra" [ref=f1e130] [cursor=pointer]: ر
+              - button "Zai" [ref=f1e131] [cursor=pointer]: ز
+              - button "Sin" [ref=f1e132] [cursor=pointer]: س
+              - button "Syin" [ref=f1e133] [cursor=pointer]: ش
+              - button "Shad" [ref=f1e134] [cursor=pointer]: ص
+              - button "Dhad" [ref=f1e135] [cursor=pointer]: ض
+              - button "Tha" [ref=f1e136] [cursor=pointer]: ط
+              - button "Zha" [ref=f1e137] [cursor=pointer]: ظ
+              - button "Ain" [ref=f1e138] [cursor=pointer]: ع
+              - button "Ghain" [ref=f1e139] [cursor=pointer]: غ
+              - button "Fa" [ref=f1e140] [cursor=pointer]: ف
+              - button "Qaf" [ref=f1e141] [cursor=pointer]: ق
+              - button "Kaf" [ref=f1e142] [cursor=pointer]: ك
+              - button "Lam" [ref=f1e143] [cursor=pointer]: ل
+              - button "Mim" [ref=f1e144] [cursor=pointer]: م
+              - button "Nun" [ref=f1e145] [cursor=pointer]: ن
+              - button "Ha" [ref=f1e146] [cursor=pointer]: ه
+              - button "Wau" [ref=f1e147] [cursor=pointer]: و
+              - button "Ya" [ref=f1e148] [cursor=pointer]: ي
+            - status [ref=f1e149]: Garis di bawah huruf
+          - generic [ref=f1e150]:
+            - generic [ref=f1e151]:
+              - generic [ref=f1e152]:
+                - mark [ref=f1e153]: بِ
+                - text: سْمِ
+              - text: اللَّهِ الرَّحْمَٰنِ …
+            - paragraph [ref=f1e154]: QS. Al-Fatihah 1:1
+            - generic [ref=f1e155]:
+              - button "Dengar penggalan" [ref=f1e156] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e157] [cursor=pointer]
+            - status [ref=f1e158]
+      - article [ref=f1e159]:
+        - generic [ref=f1e160]:
+          - heading "Sifat Huruf" [level=2] [ref=f1e161]
+          - paragraph [ref=f1e162]: Shad bersifat isti’la dan ithbaq. Pangkal lidah terangkat dan ruang di atas lidah menyempit.
+          - paragraph [ref=f1e163]: Baca tebal dengan desis. Bandingkan dengan sin yang tipis.
+        - generic [ref=f1e164]:
+          - generic [ref=f1e165]:
+            - generic [aria-hidden] [ref=f1e166]:
+              - figure [ref=f1e167]:
+                - generic [ref=f1e168]: صِ
+                - generic [ref=f1e171]: "Shad: tebal, berdesis"
+              - figure [ref=f1e172]:
+                - generic [ref=f1e173]: سِ
+                - generic [ref=f1e176]: "Sin: tipis, berdesis"
+            - paragraph
+          - generic [ref=f1e177]:
+            - generic [ref=f1e178]:
+              - text: اهْدِنَا
+              - generic [ref=f1e179]:
+                - text: ال
+                - mark [ref=f1e180]: صِّ
+                - text: رَاطَ
+              - text: الْمُسْتَقِيمَ
+            - paragraph [ref=f1e181]: QS. Al-Fatihah 1:6
+            - generic [ref=f1e182]:
+              - button "Dengar penggalan" [ref=f1e183] [cursor=pointer]
+              - button "Gerak lambat" [ref=f1e184] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e185] [cursor=pointer]
+            - status [ref=f1e186]
+    - navigation "Bab lain" [ref=f1e187]:
+      - link "Bab berikutnya Nun sukun dan tanwin" [ref=f1e188] [cursor=pointer]:
+        - /url: /bab/nun-sukun-dan-tanwin/
+        - generic [ref=f1e189]: Bab berikutnya
+        - text: Nun sukun dan tanwin
+  - contentinfo [ref=f1e190]:
+    - paragraph [ref=f1e191]: Tilawah Misyari Rasyid Alafasy (EveryAyah). Waktu per kata dari Quran.com. Teks ayat dari Al Quran Cloud.

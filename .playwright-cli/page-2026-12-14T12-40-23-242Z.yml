@@ -1,0 +1,323 @@
+- generic [active] [ref=f1e1]:
+  - link "Langsung ke isi" [ref=f1e2] [cursor=pointer]:
+    - /url: "#isi"
+  - banner [ref=f1e3]:
+    - link "Tajwid" [ref=f1e4] [cursor=pointer]:
+      - /url: /
+    - navigation "Navigasi utama" [ref=f1e5]:
+      - link "Makharijul" [ref=f1e6] [cursor=pointer]:
+        - /url: /#makharij
+      - link "Tajwid" [ref=f1e7] [cursor=pointer]:
+        - /url: /#tajwid
+    - button "Suara" [pressed] [ref=f1e8] [cursor=pointer]
+  - main [ref=f1e9]:
+    - generic [ref=f1e10]:
+      - generic [aria-hidden] [ref=f1e11]: نْ
+      - heading "Nun sukun dan tanwin" [level=1] [ref=f1e12]
+      - paragraph [ref=f1e13]: Nun mati dan tanwin berubah bunyi tergantung huruf yang datang sesudahnya. Ada lima cara membacanya.
+      - navigation "Materi di bab ini" [ref=f1e14]:
+        - link "Izhar Halqi" [ref=f1e15] [cursor=pointer]:
+          - /url: "#izhar-halqi"
+        - link "Idgham Bighunnah" [ref=f1e16] [cursor=pointer]:
+          - /url: "#idgham-bighunnah"
+        - link "Idgham Bilaghunnah" [ref=f1e17] [cursor=pointer]:
+          - /url: "#idgham-bilaghunnah"
+        - link "Iqlab" [ref=f1e18] [cursor=pointer]:
+          - /url: "#iqlab"
+        - link "Ikhfa Haqiqi" [ref=f1e19] [cursor=pointer]:
+          - /url: "#ikhfa-haqiqi"
+        - link "Izhar Mutlak" [ref=f1e20] [cursor=pointer]:
+          - /url: "#izhar-mutlak"
+    - region "Tanwin adalah nun yang bersembunyi" [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - heading "Tanwin adalah nun yang bersembunyi" [level=2] [ref=f1e23]
+        - paragraph [ref=f1e24]: Dua harakat di akhir kata sebenarnya dibaca dengan bunyi nun mati. Karena itu hukum tanwin sama persis dengan hukum نْ.
+        - group "Pilih tanwin" [ref=f1e25]:
+          - button "Fathatain" [ref=f1e26] [cursor=pointer]
+          - button "Kasratain" [pressed] [ref=f1e27] [cursor=pointer]
+          - button "Dammatain" [ref=f1e28] [cursor=pointer]
+      - generic [ref=f1e29]:
+        - generic [ref=f1e30]: عَلَقٍ
+        - generic [aria-hidden] [ref=f1e31]: =
+        - generic [ref=f1e32]:
+          - text: عَلَقِ
+          - generic [ref=f1e33]: نْ
+        - paragraph [ref=f1e34]: dibaca ‘alaqin
+    - region "Roda huruf" [ref=f1e35]:
+      - heading "Roda huruf" [level=2] [ref=f1e36]
+      - paragraph [ref=f1e37]: Ketuk satu huruf. Warnanya menunjukkan hukum yang berlaku bila huruf itu datang sesudahnya.
+      - generic [ref=f1e38]:
+        - generic [ref=f1e39]:
+          - group "28 huruf hijaiyah" [ref=f1e40]:
+            - button "Hamzah, Izhar Halqi" [ref=f1e41] [cursor=pointer]: ء
+            - button "Ba, Iqlab" [ref=f1e42] [cursor=pointer]: ب
+            - button "Ta, Ikhfa Haqiqi" [ref=f1e43] [cursor=pointer]: ت
+            - button "Tsa, Ikhfa Haqiqi" [ref=f1e44] [cursor=pointer]: ث
+            - button "Jim, Ikhfa Haqiqi" [ref=f1e45] [cursor=pointer]: ج
+            - button "Ha, Izhar Halqi" [ref=f1e46] [cursor=pointer]: ح
+            - button "Kha, Izhar Halqi" [ref=f1e47] [cursor=pointer]: خ
+            - button "Dal, Ikhfa Haqiqi" [ref=f1e48] [cursor=pointer]: د
+            - button "Dzal, Ikhfa Haqiqi" [ref=f1e49] [cursor=pointer]: ذ
+            - button "Ra, Idgham Bilaghunnah" [ref=f1e50] [cursor=pointer]: ر
+            - button "Zai, Ikhfa Haqiqi" [ref=f1e51] [cursor=pointer]: ز
+            - button "Sin, Ikhfa Haqiqi" [ref=f1e52] [cursor=pointer]: س
+            - button "Syin, Ikhfa Haqiqi" [pressed] [ref=f1e53] [cursor=pointer]: ش
+            - button "Shad, Ikhfa Haqiqi" [ref=f1e54] [cursor=pointer]: ص
+            - button "Dhad, Ikhfa Haqiqi" [ref=f1e55] [cursor=pointer]: ض
+            - button "Tha, Ikhfa Haqiqi" [ref=f1e56] [cursor=pointer]: ط
+            - button "Zha, Ikhfa Haqiqi" [ref=f1e57] [cursor=pointer]: ظ
+            - button "Ain, Izhar Halqi" [ref=f1e58] [cursor=pointer]: ع
+            - button "Ghain, Izhar Halqi" [ref=f1e59] [cursor=pointer]: غ
+            - button "Fa, Ikhfa Haqiqi" [ref=f1e60] [cursor=pointer]: ف
+            - button "Qaf, Ikhfa Haqiqi" [ref=f1e61] [cursor=pointer]: ق
+            - button "Kaf, Ikhfa Haqiqi" [ref=f1e62] [cursor=pointer]: ك
+            - button "Lam, Idgham Bilaghunnah" [ref=f1e63] [cursor=pointer]: ل
+            - button "Mim, Idgham Bighunnah" [ref=f1e64] [cursor=pointer]: م
+            - button "Nun, Idgham Bighunnah" [ref=f1e65] [cursor=pointer]: ن
+            - button "Ha, Izhar Halqi" [ref=f1e66] [cursor=pointer]: ه
+            - button "Wau, Idgham Bighunnah" [ref=f1e67] [cursor=pointer]: و
+            - button "Ya, Idgham Bighunnah" [ref=f1e68] [cursor=pointer]: ي
+          - generic [ref=f1e69]:
+            - group "Huruf pertama" [ref=f1e70]:
+              - button "Nun mati" [pressed] [ref=f1e71] [cursor=pointer]
+              - button "Tanwin" [ref=f1e72] [cursor=pointer]
+            - generic [ref=f1e73]:
+              - generic [aria-hidden] [ref=f1e78]:
+                - generic [ref=f1e79]: نْ
+                - generic [ref=f1e81]: ش
+              - generic [ref=f1e82]: dengung 2 harakat
+        - generic [ref=f1e87]:
+          - heading "Ikhfa Haqiqi" [level=3] [ref=f1e88]
+          - paragraph [ref=f1e89]: "Nun mati bertemu Syin (ش): nun bersembunyi di balik kabut."
+          - generic [ref=f1e90]:
+            - generic [ref=f1e91]:
+              - text: فَمَ
+              - mark [ref=f1e92]: نْ
+            - text: شَاءَ ذَكَرَهُ
+          - paragraph [ref=f1e93]: QS. Al-Muddaththir 74:55
+          - generic [ref=f1e94]:
+            - button "Dengar penggalan" [ref=f1e95] [cursor=pointer]
+            - button "Ayat lengkap" [ref=f1e96] [cursor=pointer]
+          - status [ref=f1e97]
+        - list [ref=f1e98]:
+          - listitem [ref=f1e99]: Izhar Halqi · 6 huruf
+          - listitem [ref=f1e101]: Iqlab · 1 huruf
+          - listitem [ref=f1e103]: Ikhfa Haqiqi · 15 huruf
+          - listitem [ref=f1e105]: Idgham Bilaghunnah · 2 huruf
+          - listitem [ref=f1e107]: Idgham Bighunnah · 4 huruf
+    - region "Materi" [ref=f1e109]:
+      - article [ref=f1e110]:
+        - generic [ref=f1e111]:
+          - heading "Izhar Halqi" [level=2] [ref=f1e112]
+          - paragraph [ref=f1e113]: Nun tetap terang
+          - paragraph [ref=f1e114]: Nun sukun atau tanwin bertemu salah satu huruf tenggorokan.
+          - paragraph [ref=f1e115]: Ucapkan nun dengan jelas sebelum berpindah ke huruf berikutnya. Jangan menahan dengung.
+          - generic "Huruf pemicu" [ref=f1e116]:
+            - generic [ref=f1e117]: ء
+            - generic [ref=f1e118]: ه
+            - generic [ref=f1e119]: ع
+            - generic [ref=f1e120]: ح
+            - generic [ref=f1e121]: غ
+            - generic [ref=f1e122]: خ
+        - generic [ref=f1e123]:
+          - generic [ref=f1e124]:
+            - generic [aria-hidden] [ref=f1e129]:
+              - generic [ref=f1e130]: نْ
+              - generic [ref=f1e132]: ع
+            - generic [ref=f1e133]: tanpa dengung
+            - paragraph [ref=f1e134]: Huruf berikutnya menyusul
+          - generic [ref=f1e135]:
+            - generic [ref=f1e136]:
+              - text: خَلَقَ الْإِنْسَانَ
+              - generic [ref=f1e137]:
+                - text: مِ
+                - mark [ref=f1e138]: نْ
+              - text: عَلَقٍ
+            - paragraph [ref=f1e139]: QS. Al-Alaq 96:2
+            - generic [ref=f1e140]:
+              - button "Dengar penggalan" [ref=f1e141] [cursor=pointer]
+              - button "Gerak lambat" [ref=f1e142] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e143] [cursor=pointer]
+            - status [ref=f1e144]
+      - article [ref=f1e145]:
+        - generic [ref=f1e146]:
+          - heading "Idgham Bighunnah" [level=2] [ref=f1e147]
+          - paragraph [ref=f1e148]: Nun menyatu, dengung tetap ada
+          - paragraph [ref=f1e149]: Nun sukun atau tanwin bertemu ya, nun, mim atau wau di awal kata berikutnya.
+          - paragraph [ref=f1e150]: Leburkan bunyi nun ke huruf berikutnya dengan dengung dua harakat.
+          - generic "Huruf pemicu" [ref=f1e151]:
+            - generic [ref=f1e152]: ي
+            - generic [ref=f1e153]: ن
+            - generic [ref=f1e154]: م
+            - generic [ref=f1e155]: و
+        - generic [ref=f1e156]:
+          - generic [ref=f1e157]:
+            - generic [aria-hidden] [ref=f1e162]:
+              - generic [ref=f1e163]: نْ
+              - generic [ref=f1e165]: يّ
+            - generic [ref=f1e166]: dengung 2 harakat
+            - paragraph [ref=f1e171]: Dengung dua harakat
+          - generic [ref=f1e172]:
+            - generic [ref=f1e173]:
+              - generic [ref=f1e174]:
+                - text: فَمَ
+                - mark [ref=f1e175]: نْ
+              - text: يَعْمَلْ مِثْقَالَ ذَرَّةٍ …
+            - paragraph [ref=f1e176]: QS. Az-Zalzala 99:7
+            - generic [ref=f1e177]:
+              - button "Dengar penggalan" [ref=f1e178] [cursor=pointer]
+              - button "Gerak lambat" [ref=f1e179] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e180] [cursor=pointer]
+            - status [ref=f1e181]
+      - article [ref=f1e182]:
+        - generic [ref=f1e183]:
+          - heading "Idgham Bilaghunnah" [level=2] [ref=f1e184]
+          - paragraph [ref=f1e185]: Nun hilang seketika
+          - paragraph [ref=f1e186]: Nun sukun atau tanwin bertemu lam atau ra di awal kata berikutnya.
+          - paragraph [ref=f1e187]: Langsung masuk ke lam atau ra yang ditasydidkan tanpa menahan dengung.
+          - generic "Huruf pemicu" [ref=f1e188]:
+            - generic [ref=f1e189]: ل
+            - generic [ref=f1e190]: ر
+        - generic [ref=f1e191]:
+          - generic [ref=f1e192]:
+            - generic [aria-hidden] [ref=f1e197]:
+              - generic [ref=f1e198]: نْ
+              - generic [ref=f1e200]: رّ
+            - generic [ref=f1e201]: tanpa dengung
+            - paragraph [ref=f1e202]: Huruf kedua bertasydid, tanpa dengung
+          - generic [ref=f1e203]:
+            - generic [ref=f1e204]:
+              - text: … عَلَىٰ هُدًى
+              - generic [ref=f1e205]:
+                - text: مِ
+                - mark [ref=f1e206]: نْ
+              - text: رَبِّهِمْ وَأُولَٰئِكَ هُمُ …
+            - paragraph [ref=f1e207]: QS. Al-Baqara 2:5
+            - generic [ref=f1e208]:
+              - button "Dengar penggalan" [ref=f1e209] [cursor=pointer]
+              - button "Gerak lambat" [ref=f1e210] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e211] [cursor=pointer]
+            - status [ref=f1e212]
+      - article [ref=f1e213]:
+        - generic [ref=f1e214]:
+          - heading "Iqlab" [level=2] [ref=f1e215]
+          - paragraph [ref=f1e216]: Nun berganti rupa menjadi mim
+          - paragraph [ref=f1e217]: Nun sukun atau tanwin bertemu ba.
+          - paragraph [ref=f1e218]: Ubah bunyi nun menjadi mim samar. Dengungkan dua harakat sebelum mengucapkan ba.
+          - generic "Huruf pemicu" [ref=f1e219]: ب
+        - generic [ref=f1e221]:
+          - generic [ref=f1e222]:
+            - generic [aria-hidden] [ref=f1e230]:
+              - generic [ref=f1e231]: م
+              - generic [ref=f1e233]: ب
+            - generic [ref=f1e234]: dengung 2 harakat
+            - paragraph [ref=f1e239]: Dengung dua harakat, bibir merapat
+          - generic [ref=f1e240]:
+            - generic [ref=f1e241]:
+              - text: … عَهْدَ اللَّهِ
+              - generic [ref=f1e242]:
+                - text: مِ
+                - mark [ref=f1e243]: نْ
+              - text: بَعْدِ مِيثَاقِهِ وَيَقْطَعُونَ …
+            - paragraph [ref=f1e244]: QS. Al-Baqara 2:27
+            - generic [ref=f1e245]:
+              - button "Dengar penggalan" [ref=f1e246] [cursor=pointer]
+              - button "Gerak lambat" [ref=f1e247] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e248] [cursor=pointer]
+            - status [ref=f1e249]
+      - article [ref=f1e250]:
+        - generic [ref=f1e251]:
+          - heading "Ikhfa Haqiqi" [level=2] [ref=f1e252]
+          - paragraph [ref=f1e253]: Nun bersembunyi di balik kabut
+          - paragraph [ref=f1e254]: Nun sukun atau tanwin bertemu salah satu dari 15 huruf ikhfa. Pada ayat ini, nun sukun bertemu syin.
+          - paragraph [ref=f1e255]: Samarkan bunyi nun sambil mendengung selama dua harakat. Siapkan lidah untuk mengucapkan syin.
+          - generic "Huruf pemicu" [ref=f1e256]:
+            - generic [ref=f1e257]: ت
+            - generic [ref=f1e258]: ث
+            - generic [ref=f1e259]: ج
+            - generic [ref=f1e260]: د
+            - generic [ref=f1e261]: ذ
+            - generic [ref=f1e262]: ز
+            - generic [ref=f1e263]: س
+            - generic [ref=f1e264]: ش
+            - generic [ref=f1e265]: ص
+            - generic [ref=f1e266]: ض
+            - generic [ref=f1e267]: ط
+            - generic [ref=f1e268]: ظ
+            - generic [ref=f1e269]: ف
+            - generic [ref=f1e270]: ق
+            - generic [ref=f1e271]: ك
+        - generic [ref=f1e272]:
+          - generic [ref=f1e273]:
+            - generic [aria-hidden] [ref=f1e278]:
+              - generic [ref=f1e279]: نْ
+              - generic [ref=f1e281]: ش
+            - generic [ref=f1e282]: dengung 2 harakat
+            - paragraph [ref=f1e287]: Huruf berikutnya muncul
+          - generic [ref=f1e288]:
+            - generic [ref=f1e289]:
+              - generic [ref=f1e290]:
+                - text: مِ
+                - mark [ref=f1e291]: نْ
+              - text: شَرِّ مَا خَلَقَ
+            - paragraph [ref=f1e292]: QS. Al-Falaq 113:2
+            - generic [ref=f1e293]:
+              - button "Dengar penggalan" [ref=f1e294] [cursor=pointer]
+              - button "Gerak lambat" [ref=f1e295] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e296] [cursor=pointer]
+            - status [ref=f1e297]
+      - article [ref=f1e298]:
+        - generic [ref=f1e299]:
+          - heading "Izhar Mutlak" [level=2] [ref=f1e300]
+          - paragraph [ref=f1e301]: Dalam satu kata, nun tetap jelas
+          - paragraph [ref=f1e302]: Nun sukun bertemu ya atau wau dalam satu kata khusus seperti الدُّنْيَا، بُنْيَان، صِنْوَان، قِنْوَان.
+          - paragraph [ref=f1e303]: Bunyikan nun dengan jelas. Jangan meleburkannya ke ya atau wau.
+          - paragraph [ref=f1e304]: "Bandingkan dengan فَمَنْ يَعْمَلْ (Az-Zalzalah 7). Di sana nun dan ya berada pada dua kata sehingga berlaku idgham. Hanya ada empat kata: الدُّنْيَا، بُنْيَانٌ، صِنْوَانٌ، قِنْوَانٌ."
+        - generic [ref=f1e305]:
+          - generic [ref=f1e306]:
+            - generic [aria-hidden] [ref=f1e311]:
+              - generic [ref=f1e312]: نْ
+              - generic [ref=f1e314]: ي
+            - generic [ref=f1e315]: tanpa dengung
+            - paragraph [ref=f1e316]: Huruf berikutnya menyusul
+          - generic [ref=f1e317]:
+            - generic [ref=f1e318]:
+              - text: … فِي الْحَيَاةِ
+              - generic [ref=f1e319]:
+                - text: الدُّ
+                - mark [ref=f1e320]: نْيَ
+                - text: ا
+              - text: وَيَوْمَ الْقِيَامَةِ …
+            - paragraph [ref=f1e321]: QS. Al-Baqara 2:85
+            - generic [ref=f1e322]:
+              - button "Dengar penggalan" [ref=f1e323] [cursor=pointer]
+              - button "Gerak lambat" [ref=f1e324] [cursor=pointer]
+              - button "Ayat lengkap" [ref=f1e325] [cursor=pointer]
+            - status [ref=f1e326]
+    - region "Tebak hukumnya" [ref=f1e327]:
+      - heading "Tebak hukumnya" [level=2] [ref=f1e328]
+      - paragraph [ref=f1e329]: Lihat bagian yang menyala emas, lalu pilih hukumnya. Benar atau salah, kamu akan mendengar bacaannya.
+      - generic [ref=f1e330]:
+        - generic [ref=f1e331]:
+          - text: شَيْء
+          - mark [ref=f1e332]: ٍ خَ
+          - text: لَقَهُ
+        - paragraph [ref=f1e333]: QS. Abasa 80:18
+        - generic [ref=f1e334]:
+          - button "Izhar Halqi" [ref=f1e335] [cursor=pointer]
+          - button "Idgham Bighunnah" [ref=f1e336] [cursor=pointer]
+          - button "Idgham Bilaghunnah" [ref=f1e337] [cursor=pointer]
+          - button "Iqlab" [ref=f1e338] [cursor=pointer]
+          - button "Ikhfa Haqiqi" [ref=f1e339] [cursor=pointer]
+        - 'generic "Benar berturut-turut: 0" [ref=f1e341]'
+    - navigation "Bab lain" [ref=f1e342]:
+      - link "Bab sebelumnya Makharijul huruf" [ref=f1e343] [cursor=pointer]:
+        - /url: /bab/huruf-dan-harakat/
+        - generic [ref=f1e344]: Bab sebelumnya
+        - text: Makharijul huruf
+      - link "Bab berikutnya Mim sukun dan ghunnah" [ref=f1e345] [cursor=pointer]:
+        - /url: /bab/mim-sukun-dan-ghunnah/
+        - generic [ref=f1e346]: Bab berikutnya
+        - text: Mim sukun dan ghunnah
+  - contentinfo [ref=f1e347]:
+    - paragraph [ref=f1e348]: Tilawah Misyari Rasyid Alafasy (EveryAyah). Waktu per kata dari Quran.com. Teks ayat dari Al Quran Cloud.
