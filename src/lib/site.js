@@ -314,14 +314,12 @@ export function orbit(box, glyphs, colorOf, isVisible = () => true) {
   const draw = () => {
     const R = box.offsetWidth / 2
     if (!R) return
-    const daylight = document.documentElement.dataset.theme === 'light'
     els.forEach((g, i) => {
       const a = spin + i / els.length * Math.PI * 2, depth = (Math.cos(a) + 1) / 2
       gsap.set(g, {
         x: Math.sin(a) * R,
-        y: Math.cos(a) * R * (daylight ? .97 : .3),
-        scale: daylight ? .8 + .22 * depth : .5 + .7 * depth,
-        opacity: daylight ? 1 : .18 + .82 * depth,
+        y: Math.cos(a) * R * .97,
+        scale: .8 + .22 * depth,
         zIndex: Math.round(depth * 100)
       })
     })
@@ -329,10 +327,8 @@ export function orbit(box, glyphs, colorOf, isVisible = () => true) {
   draw(); addEventListener('resize', draw)
   const tick = () => { if (isVisible()) { spin -= .0022; draw() } }
   if (!reduce) gsap.ticker.add(tick)
-  themeBtn?.addEventListener('click', draw)
   onCleanup(() => {
     removeEventListener('resize', draw)
-    themeBtn?.removeEventListener('click', draw)
     gsap.ticker.remove(tick)
   })
 }

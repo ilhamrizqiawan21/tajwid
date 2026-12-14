@@ -48,8 +48,6 @@ export function wheel(box) {
     })
   }
   place(); addEventListener('resize', place)
-  const theme = document.querySelector('#theme')
-  theme?.addEventListener('click', place)
   $$('[data-mode]', box).forEach(b => b.onclick = () => { mode = b.dataset.mode; $$('[data-mode]', box).forEach(x => x.setAttribute('aria-pressed', x === b)); pick(picked, true) })
   function pick(c, run) {
     stop(); picked = c
@@ -71,7 +69,6 @@ export function wheel(box) {
   pick(box.dataset.start || letters[Math.floor(letters.length / 2)], false)
   return {run: () => hubTl?.restart(), destroy: () => {
     removeEventListener('resize', place)
-    theme?.removeEventListener('click', place)
     hubTl?.kill()
   }}
 }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -250 500 500" fill="none">
+  <defs>
+    <radialGradient id="lapis">
+      <stop stop-color="#214280"/>
+      <stop offset=".72" stop-color="#112859"/>
+      <stop offset="1" stop-color="#09193e"/>
+    </radialGradient>
+    <linearGradient id="emas" x2=".8" y2="1">
+      <stop stop-color="#fff1b4"/>
+      <stop offset=".5" stop-color="#e5ae42"/>
+      <stop offset="1" stop-color="#ffdb86"/>
+    </linearGradient>
+    <g id="point" stroke-linejoin="round">
+      <path d="M-69-166 0-235 69-166 0-126Z" fill="#173770" stroke="#edbd63" stroke-width="2"/>
+      <path d="M-56-165 0-221 56-165 0-133Z" fill="#0c2047" stroke="#65b7cc" stroke-width="2"/>
+      <path d="M0-214 30-172 0-139-30-172Z" fill="#205f7c" stroke="#eebf66" stroke-width="2"/>
+      <path d="M0-206Q3-182 21-172Q3-168 0-144Q-3-168-21-172Q-3-182 0-206" fill="url(#emas)"/>
+      <path d="M0-185 7-173 0-161-7-173Z" fill="#0b264b"/>
+      <path d="M-45-165-20-190-35-172-22-153Z M45-165 20-190 35-172 22-153Z" fill="#6ad8ce"/>
+      <path d="M0-247V-240M-41-209-32-205M41-209 32-205" stroke="#ffda85" stroke-width="2.3"/>
+      <g transform="rotate(22.5)">
+        <path d="M0-216 30-158 0-126-30-158Z" fill="#11244e" stroke="#f5cf7e" stroke-width="2.5"/>
+        <path d="M0-198 20-159 0-134-20-159Z" fill="#166d7d" stroke="#64cfcb" stroke-width="1.6"/>
+        <path d="M0-185 11-159 0-142-11-159Z" fill="#9dedde"/>
+        <path d="M0-171 5-159 0-151-5-159Z" fill="#154068"/>
+        <circle cy="-226" r="3" fill="#f5cf7e"/>
+      </g>
+    </g>
+    <g id="half">
+      <use href="#point"/><use href="#point" transform="rotate(45)"/>
+      <use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(135)"/>
+    </g>
+  </defs>
+  <circle r="222" fill="#0b1f48" stroke="#6589b7"/>
+  <circle r="213" stroke="#dfa94b" stroke-width="2" stroke-dasharray="1.8 6.56"/>
+  <circle r="191" stroke="#51abc3" stroke-width="10"/>
+  <use href="#half"/><use href="#half" transform="rotate(180)"/>
+  <circle r="132" fill="url(#lapis)" stroke="url(#emas)" stroke-width="3"/>
+  <circle r="124" stroke="#62a4c9"/>
+  <circle r="118" stroke="#edc46c" stroke-dasharray="1.5 6.22" stroke-width="2.5"/>
+</svg>
