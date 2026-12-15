@@ -33,7 +33,9 @@ npm run timing   # tambahkan --ulang untuk mengambil semua ayat lagi
 npm run halus    # wajib dijalankan lagi setelah timing (butuh python3, numpy, ffmpeg)
 ```
 
-`npm run halus` menggeser batas antarkata ke titik paling sepi pada rekaman (maksimal 110 ms) dan menghasilkan src/timing-halus.json, sehingga penggalan tidak berhenti di tengah kata. Berkas ini menimpa timing.json saat diputar.
+`npm run halus` mencari titik sepi di sekitar batas kata dan menghasilkan `src/timing-halus.json`. Pemutar mendekode rekaman lokal, mengambil sampel sesuai batas kata, lalu memutar klip WAV sementara dengan pelembutan 5 ms di kedua ujung. Cara ini menjaga batas saat layar tersendat dan mempertahankan koreksi nada bawaan browser pada 0,75×. Hanya satu ayat hasil dekode yang disimpan di memori. Ayat lengkap tetap memakai MP3 asli.
+
+Penanda waktu adalah perkiraan. Pada bacaan sambung, dua kata bisa berbagi bunyi tanpa jeda. Periksa batas dengan menyimak penggalan dan membandingkannya dengan ayat lengkap sebelum publikasi.
 
 Teks Quran Simple menulis يَا terpisah, teks Utsmani Quran.com menyatukannya. Pada empat ayat (2:61, 12:11, 36:52, 49:11) clip.js menggabungkan يَا ke kata sesudahnya agar indeks waktu tetap tepat.
 
@@ -41,7 +43,7 @@ Teks Quran Simple menulis يَا terpisah, teks Utsmani Quran.com menyatukannya.
 
 - src/data.js memuat 59 materi. src/verses.json dan src/pairs.json berisi pilihan ayat dan 84 pasangan antarkata. Kecocokan penggalan diperiksa persis terhadap teks sumber. Pencocokan pasangan berlaku pada latihan yang tersedia. Belum ada analisis otomatis teks bebas.
 - src/lab.js memuat peta skematis 17 titik dan 28 huruf konsonan. Alif mad ada di pilihan Huruf mad. Peta tidak memperagakan gerak anatomis secara tiga dimensi. Latihan vokal memutar tiga harakat dasar. Tanda lain memakai tampilan dan petunjuk bunyi.
-- Bedah Ayat memuat satu fokus per kata untuk Al-Fatihah, Al-Ikhlas dan Al-Falaq. Audio tilawah mencakup ayat penuh, tidak dipotong per kata. Ketukan mandiri tidak diselaraskan dengan rekaman. Perbandingan wasal dan waqaf berupa penjelasan perubahan bunyi.
+- Bedah Ayat menampilkan satu atau beberapa hukum per kata. Pada ponsel penjelasan muncul di bawah ayat terpilih. Ketukan mandiri tidak diselaraskan dengan rekaman. Perbandingan wasal dan waqaf berupa penjelasan perubahan bunyi.
 - Tata letak dan sketsa dirangkum di projects/tajwid/theme.md. Laporan pemeriksaan ada di VERIFIKASI.md.
 
 ## Rujukan dan tinjauan sebelum rilis

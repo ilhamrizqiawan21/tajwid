@@ -18,10 +18,19 @@ onPage(() => {
   let switchSeq = 0, switchTl = null, surahRunId = 0
   let rate = 1, showColors = true, activeFilter = null
 
+  const mobile = matchMedia('(max-width:820px)')
+  function positionFinding() {
+    const selected = $('.w[aria-pressed=true]', list)
+    const parent = mobile.matches && selected ? selected.closest('[data-ref]') : root
+    if (finding.parentElement !== parent) parent.append(finding)
+  }
+  mobile.addEventListener('change', positionFinding)
+  onCleanup(() => mobile.removeEventListener('change', positionFinding))
+
   const surahRefs = () => Object.keys(wordRules).filter(r => r.split('.')[0] === surah)
   const setStatus = (msg = '') => { if (statusEl) statusEl.textContent = msg }
   const clearHighlights = () => {
-    $$('.ayat li', root).forEach(li => li.classList.remove('playing'))
+    $$('.ayat > li', root).forEach(li => li.classList.remove('playing'))
     $$('.ayat .w', root).forEach(w => w.classList.remove('now'))
     $$('[data-full]', root).forEach(b => b.removeAttribute('aria-busy'))
     $('[data-hear-word]', finding)?.removeAttribute('aria-busy')
@@ -31,6 +40,7 @@ onPage(() => {
 
   function stopPlayback() {
     surahRunId++
+    $$('.word-status', root).forEach(p => { p.textContent = '' })
     stop()
     clearHighlights()
   }
@@ -42,7 +52,7 @@ onPage(() => {
       b.setAttribute('aria-pressed', id === activeFilter)
     })
     let count = 0
-    $$('.ayat li', root).forEach(li => {
+    $$('.ayat > li', root).forEach(li => {
       const ref = li.dataset.ref
       $$('.w', li).forEach(w => {
         const i = +w.dataset.i
@@ -72,21 +82,19 @@ onPage(() => {
   }
 
   async function playSingleWord(ref, i, wBtn, hearBtn) {
-    if (!sound.on) { setStatus('Suara dimatikan. Aktifkan Suara di bilah atas untuk mendengar bacaan.'); return }
+    const message = $('.word-status', finding)
+    message.textContent = ''
+    if (!sound.on) { message.textContent = 'Aktifkan Suara di atas untuk mendengar kata ini.'; return }
     stopPlayback()
     setStatus('')
     wBtn?.classList.add('now')
     hearBtn?.setAttribute('aria-busy', 'true')
-    const ok = await play({
+    await play({
       ref, range: [i, i + 1], rate,
       onWord: () => wBtn?.classList.add('now'),
-      onEnd: () => { wBtn?.classList.remove('now'); hearBtn?.removeAttribute('aria-busy') }
+      onEnd: () => { wBtn?.classList.remove('now'); hearBtn?.removeAttribute('aria-busy') },
+      onError: () => { message.textContent = 'Audio kata gagal diputar. Coba lagi.' }
     })
-    if (!ok) {
-      wBtn?.classList.remove('now')
-      hearBtn?.removeAttribute('aria-busy')
-      setStatus('Audio kata gagal diputar. Coba lagi.')
-    }
   }
 
   function explain(ref, i, wBtn) {
@@ -99,6 +107,7 @@ onPage(() => {
         <p class="f-word" lang="ar">${words(ref)[i]}</p>
         <button type="button" class="play small" data-hear-word>Dengar kata</button>
       </div>
+      <p class="word-status" role="status"></p>
       <ul class="rule-list">
         ${items.map(item => {
           const l = lessons[item.id], g = groups[l.group]
@@ -110,6 +119,7 @@ onPage(() => {
           </li>`
         }).join('')}
       </ul>`
+    positionFinding()
     const hearBtn = $('[data-hear-word]', finding)
     hearBtn.onclick = () => {
       if (hearBtn.hasAttribute('aria-busy')) { stopPlayback(); return }
@@ -120,29 +130,36 @@ onPage(() => {
       gsap.fromTo(finding, {opacity: .4, y: 6}, {opacity: 1, y: 0, duration: .26, ease: 'power2.out', clearProps: 'transform,opacity'})
     }
     playSingleWord(ref, i, wBtn, hearBtn)
-    if (matchMedia('(max-width:820px)').matches) finding.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'})
+    if (mobile.matches) {
+      const top = wBtn.getBoundingClientRect().top - $('.top').offsetHeight - 12
+      const overflow = finding.getBoundingClientRect().bottom - innerHeight + 12
+      const delta = Math.min(top, Math.max(0, overflow))
+      if (delta) scrollBy({top: delta, behavior: reduce ? 'instant' : 'smooth'})
+    }
   }
 
   function wireList() {
-    $$('li', list).forEach(li => {
+    $$(':scope > li', list).forEach(li => {
       const ref = li.dataset.ref, btn = $('[data-full]', li)
       const light = i => $$('.w', li).forEach(w => w.classList.toggle('now', +w.dataset.i === i))
+      const message = document.createElement('p')
+      message.className = 'word-status'
+      message.setAttribute('role', 'status')
+      btn.after(message)
       btn.onclick = async () => {
         if (btn.hasAttribute('aria-busy')) { stopPlayback(); return }
-        if (!sound.on) { setStatus('Suara dimatikan. Aktifkan Suara di bilah atas untuk mendengar bacaan.'); return }
+        message.textContent = ''
+        if (!sound.on) { message.textContent = 'Aktifkan Suara di atas untuk mendengar ayat ini.'; return }
         stopPlayback()
         setStatus('')
         li.classList.add('playing')
         btn.setAttribute('aria-busy', 'true')
-        const ok = await play({
+        await play({
           ref, rate,
           onWord: light,
-          onEnd: () => { btn.removeAttribute('aria-busy'); li.classList.remove('playing'); light(-1) }
+          onEnd: () => { btn.removeAttribute('aria-busy'); li.classList.remove('playing'); light(-1) },
+          onError: () => { message.textContent = 'Audio ayat gagal diputar. Coba lagi.' }
         })
-        if (!ok) {
-          btn.removeAttribute('aria-busy'); li.classList.remove('playing'); light(-1)
-          setStatus('Audio ayat gagal diputar. Coba lagi.')
-        }
       }
       $$('.w', li).forEach(w => w.onclick = () => explain(ref, +w.dataset.i, w))
     })
@@ -155,7 +172,7 @@ onPage(() => {
     const runId = ++surahRunId
     playSurahBtn.setAttribute('aria-busy', 'true')
     playSurahBtn.textContent = 'Hentikan surah'
-    const items = $$('li', list)
+    const items = $$(':scope > li', list)
     for (const li of items) {
       if (runId !== surahRunId) break
       const ref = li.dataset.ref
@@ -171,10 +188,14 @@ onPage(() => {
           onEnd: ok => resolve(!!ok)
         }).then(started => { if (!started) resolve(false) })
       })
+      if (runId !== surahRunId) break
       li.classList.remove('playing')
       $('[data-full]', li)?.removeAttribute('aria-busy')
       light(-1)
-      if (!finished || runId !== surahRunId) break
+      if (!finished) {
+        if (sound.on) $('.word-status', li).textContent = 'Audio ayat gagal diputar. Coba lagi.'
+        break
+      }
     }
     if (runId === surahRunId) {
       clearHighlights()
@@ -184,6 +205,7 @@ onPage(() => {
 
   function swapDOM() {
     const refs = surahRefs()
+    root.append(finding)
     list.innerHTML = refs.map(ref => `<li data-ref="${ref}">
         <div class="line" lang="ar" dir="rtl">${words(ref).map((w, i) => `<button type="button" class="w" data-i="${i}" style="--c:${lessons[wordRules[ref][i][0].id].color}">${w}</button>`).join(' ')}
           <span class="num" lang="ar">${(+ref.split('.')[1]).toLocaleString('ar-EG')}</span></div>
@@ -211,7 +233,7 @@ onPage(() => {
         if (seq !== switchSeq) return
         swapDOM()
         gsap.set([list, finding], {opacity: 1, y: 0})
-        gsap.fromTo($$('li', list), {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .3, stagger: .035, ease: 'power2.out', clearProps: 'transform,opacity'})
+        gsap.fromTo($$(':scope > li', list), {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .3, stagger: .035, ease: 'power2.out', clearProps: 'transform,opacity'})
         gsap.fromTo(finding, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .28, ease: 'power2.out', clearProps: 'transform,opacity'})
       })
   }

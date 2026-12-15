@@ -1,3 +1,4 @@
+import {clipSamples, waveClip} from './audio-range.js'
 // Pemutar potongan tilawah: hanya kata yang sedang dibahas, bukan ayat penuh.
 import verses from '../verses.json'
 import timing from '../timing-halus.json'
@@ -8,7 +9,6 @@ const WAQF = /^[ۖ-ۭ]+$/
 const norm = s => s.normalize('NFC')
 export const words = ref => verses[ref].text.split(' ').filter(w => !WAQF.test(w))
 export const verseName = ref => `QS. ${verses[ref].name} ${ref.replace('.', ':')}`
-export const SHORT = 6 // ayat sampai 6 kata boleh diputar penuh bila timestamp belum ada
 
 // Posisi penggalan (tanpa kurung dan tanda waqaf terpisah) di dalam ayat: [kata awal, kata sesudah akhir].
 // Urutan harakat disamakan dengan NFC; penggalan boleh berupa bagian kata.
@@ -50,106 +50,82 @@ export function wordTimes(ref) {
 }
 
 export const canClip = ref => !!timing[ref]
-export const canPlay = ref => !!timing[ref] || words(ref).length <= SHORT
 
 const audio = new Audio()
-audio.preload = 'auto'
-let raf = 0, current = null
+const syllable = new Audio()
+let current = null, cached = null, decoder
+
+function finish(run, ok, failed = false) {
+  if (current !== run) return
+  current = null
+  run.controller.abort()
+  cancelAnimationFrame(run.frame)
+  audio.onended = audio.onerror = null
+  audio.pause()
+  if (run.url) {
+    audio.removeAttribute('src')
+    audio.load()
+    URL.revokeObjectURL(run.url)
+  }
+  run.onEnd?.(ok)
+  if (failed) run.onError?.()
+}
 
 export function stop() {
-  cancelAnimationFrame(raf)
-  audio.pause()
-  audio.volume = 1
-  if (current) { const c = current; current = null; c.abort?.(); c.onEnd?.(false) }
+  syllable.pause()
+  if (current) finish(current, false)
 }
 
-function waitAudio(event, timeoutMs = 4000, signal) {
-  return new Promise((ok, no) => {
-    if (signal?.aborted) { no(new Error('aborted')); return }
-    let timer = 0
-    const done = fn => () => { cleanup(); fn() }
-    const onErr = done(() => no(new Error('audio error')))
-    const onOk = done(ok)
-    const onAbort = done(() => no(new Error('aborted')))
-    const cleanup = () => {
-      clearTimeout(timer)
-      audio.removeEventListener(event, onOk)
-      audio.removeEventListener('error', onErr)
-      signal?.removeEventListener('abort', onAbort)
-    }
-    audio.addEventListener(event, onOk, {once: true})
-    audio.addEventListener('error', onErr, {once: true})
-    signal?.addEventListener('abort', onAbort, {once: true})
-    timer = setTimeout(done(ok), timeoutMs)
-  })
+async function decode(src, signal) {
+  if (cached?.src === src) return cached.buffer
+  const response = await fetch(src, {signal})
+  if (!response.ok) throw new Error('Rekaman tidak tersedia')
+  decoder ??= new OfflineAudioContext(1, 1, 44100)
+  const buffer = await decoder.decodeAudioData(await response.arrayBuffer())
+  if (!signal.aborted) cached = {src, buffer}
+  return buffer
 }
 
-/**
- * Putar potongan ayat.
- * range: [awal, akhir) indeks kata, atau null untuk ayat penuh.
- * onWord(i) dipanggil saat kata ke-i mulai terdengar (untuk sorotan).
- * Mengembalikan false jika potongan belum bisa diputar.
- */
-export async function play({ref, range = null, onWord, onEnd, onStart, rate = 1}) {
+export async function play({ref, range = null, onWord, onEnd, onStart, onError, rate = 1}) {
   stop()
   const times = wordTimes(ref)
-  let t0 = 0, t1 = Infinity
-  if (range) {
-    if (times && times[range[0]] && times[range[1] - 1]) {
-      t0 = Math.max(0, times[range[0]][0] - 0.03)
-      t1 = times[range[1] - 1][1] + 0.03
-    } else if (words(ref).length > SHORT) return false
-  }
   const src = '/audio/' + verses[ref].file
-  const ac = new AbortController()
-  current = {onEnd, abort: () => ac.abort()}
-  const me = current
+  const run = {controller: new AbortController(), onEnd, onError}
+  current = run
+  let offset = 0
   try {
-    if (!audio.src.endsWith(src)) { audio.src = src; audio.load() }
-    if (audio.readyState < 2) await waitAudio('canplay', 6000, ac.signal)
-    if (current !== me) return false
-    const dur = Number.isFinite(audio.duration) ? audio.duration : Infinity
-    if (t1 !== Infinity) t1 = Math.min(dur, t1)
-    audio.playbackRate = rate
-    audio.volume = t0 > 0 ? 0.1 : 1
-    if (Math.abs(audio.currentTime - t0) > 0.015) {
-      audio.currentTime = t0
-      await waitAudio('seeked', 2000, ac.signal)
-      if (current !== me) return false
+    if (range !== null) {
+      const buffer = await decode(src, run.controller.signal)
+      if (current !== run) return false
+      const [start, end] = clipSamples(times, range, buffer.sampleRate, buffer.length)
+      offset = start / buffer.sampleRate
+      run.url = URL.createObjectURL(waveClip(buffer, start, end))
     }
+    audio.src = run.url || src
+    audio.playbackRate = rate
+    audio.onended = () => finish(run, true)
+    audio.onerror = () => finish(run, false, true)
     await audio.play()
-    if (current !== me) { audio.pause(); return false }
   } catch {
-    if (current === me) { current = null; onEnd?.(false) }
+    finish(run, false, true)
     return false
   }
-  const dur = Number.isFinite(audio.duration) ? audio.duration : t1
-  const stopAt = t1 === Infinity ? dur : Math.min(dur, t1)
-  onStart?.(Math.max(0.2, stopAt - t0))
+  if (current !== run) return false
+  onStart?.(audio.duration)
+  const [first, end] = range || [0, times?.length]
   let last = -1
   const tick = () => {
-    if (current !== me) return
-    const t = audio.currentTime
-    // fade singkat di awal (15ms) dan akhir (35ms) agar potongan tidak berderak
-    const fin = (t - t0) / 0.015 + 0.1
-    const fout = t1 === Infinity ? 1 : (stopAt - t) / 0.035
-    audio.volume = Math.max(0, Math.min(1, fin, fout))
-    if (times && onWord) {
-      let i = -1
-      for (let k = 0; k < times.length; k++) if (times[k] && t >= times[k][0] && t < times[k][1] + 0.05) i = k
-      if (i !== -1 && i !== last) { last = i; onWord(i) }
-    }
-    if ((t >= stopAt && t >= t0 - 0.05) || audio.ended) {
-      audio.pause(); audio.volume = 1; current = null; onEnd?.(true); return
-    }
-    raf = requestAnimationFrame(tick)
+    if (current !== run) return
+    const t = audio.currentTime + offset
+    let i = first
+    while (i + 1 < end && t >= times[i + 1][0]) i++
+    if (i !== last) { last = i; onWord(i) }
+    run.frame = requestAnimationFrame(tick)
   }
-  raf = requestAnimationFrame(tick)
+  if (times && onWord) tick()
   return true
 }
 
-// Suara suku kata dasar (huruf + harakat) dari public/huruf
-const syllable = new Audio()
 export async function playSyllable(name) {
   stop()
   syllable.src = '/huruf/' + name + '.mp3'

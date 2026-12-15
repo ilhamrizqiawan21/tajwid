@@ -93,3 +93,27 @@ test('Anotasi Bedah Ayat cocok jumlah katanya dan merujuk materi yang sah', () =
     }
   }
 })
+
+test('Klip berhenti tepat pada batas kata dan mempertahankan ujung rekaman', async () => {
+  const {clipSamples} = await import('./lib/audio-range.js')
+  const times = [[0.01, .402], [.402, 1.482], [1.482, 2.6]]
+  assert.deepEqual(clipSamples(times, [1, 2], 1000, 2800), [402, 1482])
+  assert.deepEqual(clipSamples(times, [0, 1], 1000, 2800), [0, 402])
+  assert.deepEqual(clipSamples(times, [1, 3], 1000, 2800), [402, 2800])
+  assert.throws(() => clipSamples(times, [2, 2], 1000, 2800))
+  assert.throws(() => clipSamples(times, [1, 4], 1000, 2800))
+})
+
+test('WAV hanya berisi sampel terpilih dengan tepi senyap di kedua kanal', async () => {
+  const {waveClip} = await import('./lib/audio-range.js')
+  const data = Float32Array.from({length: 100}, (_, i) => i >= 20 && i < 80 ? .5 : 1)
+  const buffer = {sampleRate: 1000, numberOfChannels: 2, getChannelData: () => data}
+  const view = new DataView(await waveClip(buffer, 20, 80).arrayBuffer())
+  assert.equal(view.getUint32(40, true), 60 * 4)
+  for (let frame = 0; frame < 60; frame++) {
+    for (const channel of [0, 1]) {
+      const sample = view.getInt16(44 + frame * 4 + channel * 2, true)
+      assert.equal(sample, Math.round(32767 * .5 * Math.min(1, frame / 5, (59 - frame) / 5)))
+    }
+  }
+})

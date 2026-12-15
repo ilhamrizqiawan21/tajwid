@@ -42,7 +42,7 @@ export function wheel(box) {
     buttons.forEach((b, i) => {
       const inner = compact && i >= 18
       const count = compact ? (inner ? 10 : 18) : buttons.length
-      const radius = compact ? width / 2 - (inner ? 73 : 24) : width * .4
+      const radius = compact ? width / 2 - (inner ? 69 : 23) : width * .4
       const angle = -Math.PI / 2 - (inner ? i - 18 : i) / count * Math.PI * 2
       b.style.transform = `translate(${Math.cos(angle) * radius}px,${Math.sin(angle) * radius}px)`
     })
@@ -64,7 +64,9 @@ export function wheel(box) {
     if (run && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.fromTo(res.children, {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .26, stagger: .03, ease: 'power2.out', clearProps: 'transform,opacity'})
     }
-    if (run) { hubTl.restart(); if (ex && sound.on) $('.play', res).click() } else hubTl.progress(1)
+    if (run && ex && sound.on) $('.play', res).click()
+    else if (run && !matchMedia('(prefers-reduced-motion: reduce)').matches) hubTl.restart()
+    else hubTl.progress(1)
   }
   pick(box.dataset.start || letters[Math.floor(letters.length / 2)], false)
   return {run: () => hubTl?.restart(), destroy: () => {
@@ -206,7 +208,8 @@ export function quiz(box, groupLessons) {
       $('.feedback', box).innerHTML = `<strong>${right ? 'Tepat!' : 'Belum tepat.'}</strong> ${q.why}. Jawabannya ${q.answer.title}.
         <div class="controls"><button class="ghost" data-again>Dengar lagi</button><button class="play" data-next>Soal berikutnya</button></div>`
       $('.streak', box).innerHTML = '<i></i>'.repeat(Math.min(streak, 10))
-      const hear = () => sound.on && play({ref: q.ref, range: locate(q.ref, q.phrase)})
+      const range = locate(q.ref, q.phrase)
+      const hear = () => sound.on && range && play({ref: q.ref, range})
       hear()
       $('[data-again]', box).onclick = hear
       $('[data-next]', box).onclick = () => ask(true)

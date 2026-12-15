@@ -55,7 +55,12 @@ const here = path.startsWith('/bedah-ayat') ? 'bedah' : group === undefined ? nu
       <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.8 12.9A6.2 6.2 0 0 1 7.1 6.2c0-.9.2-1.8.6-2.6a6.8 6.8 0 1 0 8.7 8.7c-.8.4-1.7.6-2.6.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <span>Gelap</span>
     </button>
-    <button id="sound" type="button" class="top-btn sound" aria-pressed="true" title="Suara tilawah aktif">Suara</button>
+    <button id="sound" type="button" class="top-btn sound" aria-pressed="true" title="Suara tilawah aktif">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="audible" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+        <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+      </svg>Suara</button>
   </div>
 </header>
 <script is:inline>

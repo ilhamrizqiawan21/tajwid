@@ -19,7 +19,7 @@ const meta = [
   /* 5 */ {kind: 'merge', a: 'نْ', b: 'ر', idea: 'Nun hilang seketika'},
   /* 6 */ {kind: 'transform', a: 'نْ', b: 'ب', to: 'م', idea: 'Nun berganti rupa menjadi mim'},
   /* 7 */ {kind: 'hide', a: 'نْ', b: 'ش', idea: 'Nun bersembunyi di balik kabut'},
-  /* 8 */ {kind: 'clear', a: 'نْ', b: 'ي', idea: 'Dalam satu kata, nun tetap jelas', note: 'Bandingkan dengan فَمَنْ يَعْمَلْ (Az-Zalzalah 7). Di sana nun dan ya berada pada dua kata sehingga berlaku idgham. Hanya ada empat kata: الدُّنْيَا، بُنْيَانٌ، صِنْوَانٌ، قِنْوَانٌ.'},
+  /* 8 */ {exception: true, kind: 'clear', a: 'نْ', b: 'ي', idea: 'Dalam satu kata, nun tetap jelas', note: 'Bandingkan dengan فَمَنْ يَعْمَلْ (Az-Zalzalah 7). Di sana nun dan ya berada pada dua kata sehingga berlaku idgham. Hanya ada empat kata: الدُّنْيَا، بُنْيَانٌ، صِنْوَانٌ، قِنْوَانٌ.'},
   /* 9 */ {kind: 'hide', a: 'مْ', b: 'ب', idea: 'Mim samar di bibir'},
   /* 10 */ {kind: 'mergeG', a: 'مْ', b: 'م', idea: 'Dua mim jadi satu'},
   /* 11 */ {kind: 'clear', a: 'مْ', b: 'ت', idea: 'Mim tertutup rapat dan jelas'},

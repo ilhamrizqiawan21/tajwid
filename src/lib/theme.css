@@ -83,7 +83,7 @@ section{padding:clamp(70px,11vw,130px) clamp(18px,5vw,56px)}
 .top-btn:hover{color:var(--text);border-color:var(--border-strong);background:var(--surface-soft)}
 .top-btn:active{transform:scale(.97)}
 .top-btn .ico{width:16px;height:16px;flex-shrink:0}
-.sound[aria-pressed=false]{text-decoration:line-through;opacity:.75}
+.sound[aria-pressed=false] .audible,.sound[aria-pressed=true] .silent{display:none}
 .theme-btn[aria-pressed=true]{border-color:var(--border-strong);color:var(--text);background:var(--surface-soft)}
 
 /* Tombol umum */
@@ -335,8 +335,8 @@ html[data-theme="light"] .ayah mark,html[data-theme="light"] .phrase mark{text-s
 .tag-chip[aria-pressed=true]{background:color-mix(in srgb,var(--c,var(--gold)) 18%,var(--surface));border-color:var(--c,var(--gold));color:var(--text);font-weight:600}
 .bedah-status{font-size:14px;color:var(--muted);min-height:1.4em}
 .ayat{list-style:none;padding:0;margin:0;display:grid;gap:14px;min-height:52vh}
-.ayat li{padding:16px 18px;border-radius:22px;background:var(--surface-card-soft);border:1px solid var(--border);display:grid;gap:10px;justify-items:start;transition:border-color .2s ease}
-.ayat li.playing{border-color:var(--gold)}
+.ayat > li{padding:16px 18px;border-radius:22px;background:var(--surface-card-soft);border:1px solid var(--border);display:grid;gap:10px;justify-items:start;transition:border-color .2s ease}
+.ayat > li.playing{border-color:var(--gold)}
 .line{font:400 clamp(28px,4vw,38px)/2 var(--arab);width:100%}
 .line .w{background:none;border:0;padding:0 .14em;min-height:44px;border-radius:10px;border-bottom:3px solid color-mix(in srgb,var(--c) 72%,transparent);font:inherit;line-height:1.6;color:var(--text);transition:background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
 .bedah.plain-colors .line .w{border-bottom-color:transparent}
@@ -517,7 +517,7 @@ html:root {
   .bab-hero h1 {font-size: clamp(36px,5.2vw,70px); text-wrap: balance}
   .toc a {background: var(--surface); border-color: color-mix(in srgb,var(--c) 32%,var(--surface)); box-shadow: var(--elevation)}
   .toc a:hover {background: color-mix(in srgb,var(--c) 8%,var(--surface)); border-color: var(--c)}
-  .stage, .tanwin-demo, .feature-ayah, .card, .finding, .ayat li {
+  .stage, .tanwin-demo, .feature-ayah, .card, .finding, .ayat > li {
     box-shadow: var(--elevation);
     background: var(--surface);
     border-radius: 20px;
@@ -544,7 +544,7 @@ html:root {
   .bedah .line .w.now {background: var(--cta-bg);color: var(--cta-fg);opacity: 1}
   .finding {border-color: var(--border-mid); border-top: 3px solid var(--gilt)}
   .rule-card {background: color-mix(in srgb,var(--c) 4%,var(--surface))}
-  .ayat li.playing {border-color: var(--cta-bg)}
+  .ayat > li.playing {border-color: var(--cta-bg)}
   @media (max-width: 820px) {
     .hero h1 {font-size: clamp(34px,8.3vw,56px)}
     .core {font-size: min(18vw,80px)}
@@ -583,7 +583,7 @@ html:root {
 
 /* Langit malam dan iluminasi emas */
 html:not([data-theme="light"]) {
-  .sky canvas {opacity: .82}
+  .sky canvas {opacity: .54}
   .sky::before {
     background: radial-gradient(ellipse 39% 20% at 63% 53%, #23719b40, transparent),
                 radial-gradient(ellipse 48% 25% at 34% 46%, #264aa633, transparent);
@@ -604,7 +604,7 @@ html:not([data-theme="light"]) {
   .s3 {opacity: .07; color: var(--k-hide)}
   .core {text-shadow: 0 2px 14px #f7c87040}
   .bab-glyph {text-shadow: none}
-  .chapters a, .ayat li, .finding, .card, .stage, .tanwin-demo, .feature-ayah {
+  .chapters a, .ayat > li, .finding, .card, .stage, .tanwin-demo, .feature-ayah {
     background: var(--surface-card);
   }
   .ch-glyph {text-shadow: none}
@@ -651,5 +651,61 @@ html:not([data-theme="light"]) {
     .chapters.solo .ch-glyph::before {inset: -24px 0 -20px -22px}
     .chapters.solo .ch-name {margin-top: 0}
     .chapters.solo .ch-meta {margin-top: 4px}
+  }
+}
+
+html:root {
+  .sound[aria-pressed=true] {color:var(--text); border-color:var(--border-mid)}
+  .sound[aria-pressed=true] .ico {color:var(--cta-bg)}
+  .bab-hero {padding-block:102px 36px}
+  .bab-glyph {font-size:clamp(44px,5vw,64px); width:2.6em; margin:0 auto 12px}
+  .bab-hero .lead {margin-top:10px}
+  .toc {margin-top:20px}
+  .toc .exception {border-style:dashed; border-color:var(--border-strong)}
+  .bab-hero + section {padding-top:24px}
+  .hub-scene .lips {width:46%; bottom:12%}
+  .hub-scene .pair {gap:.27em; font-size:clamp(38px,8vw,62px)}
+  .letter[aria-pressed=true] {outline:2px solid var(--text); outline-offset:2px}
+  .letter:focus-visible {outline:3px solid var(--gold); outline-offset:4px}
+  .result {margin-top:16px}
+  .controls {margin-top:10px}
+  .play[aria-busy=true]::before {width:10px; height:10px; background:currentColor; border:0}
+  .bedah-status:empty, .word-status:empty {display:none}
+  .bedah .line .w[aria-pressed=true] {opacity:1; outline:2px solid var(--c); outline-offset:1px}
+  .bedah .line .w:focus-visible {outline:3px solid var(--gold); outline-offset:3px}
+  .ayat > li {scroll-margin-top:108px}
+  .word-status {color:var(--text); font-size:14px}
+  @media (max-width:820px) {
+    .bedah > .finding:has(.hint) {display:none}
+    .ayat .finding {width:100%; min-width:0; padding:14px 0 0; border:0; border-top:1px solid var(--border-mid); border-radius:0; box-shadow:none; background:none; gap:10px}
+    .f-word {font-size:38px}
+    .rule {padding-block:32px; gap:12px}
+    .rule .copy {display:contents}
+    .rule .copy > :is(h2,.idea) {order:-1}
+    .rule .copy > :is(.story,.how,.trigger,.extra-note,.places) {order:1; margin-top:4px}
+    .rule .idea {margin:0}
+    .rule .stage {scroll-margin-top:106px}
+    .hero {min-height:auto}
+    .visual {max-width:min(72vw,320px)}
+  }
+  @media (max-width:600px) {
+    .top {padding:4px 10px 0; row-gap:2px}
+    .top nav {padding-top:0}
+    .hero {padding-top:112px; gap:12px}
+    .bedah,.bab-hero {padding-top:114px}
+    .bab-hero {padding-bottom:20px}
+    .bab-hero .lead {font-size:16px}
+    .toc a {padding-inline:11px}
+    .rule {scroll-margin-top:96px}
+    .stage {padding:10px}
+    .controls .play {flex-basis:100%}
+    .controls .ghost {flex:1; padding-inline:6px; font-size:14px}
+  }
+  @media (max-width:560px) {
+    .hub {inset:94px}
+    .hub-scene.scene {width:min(40vw,174px); aspect-ratio:1.16}
+    .hub-scene .pair {font-size:min(11vw,46px)}
+    .hub-scene .lips {bottom:14%; width:40%}
+    .hub-scene .count,.hub-scene .tag {font-size:14px; bottom:-2%}
   }
 }

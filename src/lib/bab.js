@@ -41,7 +41,7 @@ onPage(() => {
       $$('[data-extra]', art).forEach(x => x.setAttribute('aria-pressed', x === b))
       mount(b.dataset.ref, b.dataset.extra); $('.play', player).click()
     })
-    ScrollTrigger.create({trigger: art, start: 'top 60%', once: true, onEnter: () => { if (!reduce) run() }})
+    ScrollTrigger.create({trigger: stage, start: 'top 60%', once: true, onEnter: () => { if (!reduce) run() }})
     stage.style.setProperty('--c', l.color)
   }
   $$('[data-lesson]').forEach(initLesson)

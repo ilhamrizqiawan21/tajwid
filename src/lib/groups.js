@@ -26,7 +26,7 @@ export const kindColor = {
 
 export const groups = [
   {slug: 'huruf-dan-harakat', glyph: 'ح', hue: kindColor.makhraj, intro: 'Sebelum hukum bacaan, kenali dulu dari mana tiap huruf keluar, tanda bacanya, dan sifat bunyinya.'},
-  {slug: 'nun-sukun-dan-tanwin', glyph: 'نْ', hue: kindColor.mergeG, intro: 'Nun mati dan tanwin berubah bunyi tergantung huruf yang datang sesudahnya. Ada lima cara membacanya.'},
+  {slug: 'nun-sukun-dan-tanwin', glyph: 'نْ', hue: kindColor.mergeG, intro: 'Pelajari lima hukum bacaan nun mati dan tanwin, lalu lihat pengecualiannya pada Izhar Mutlak.'},
   {slug: 'mim-sukun-dan-ghunnah', glyph: 'مْ', hue: kindColor.transform, intro: 'Mim mati dibaca dengan bibir. Hukumnya hanya tiga, dan dengung muncul pada mim serta nun bertasydid.'},
   {slug: 'lam-dan-ra', glyph: 'ر', hue: kindColor.weight, intro: 'Lam bisa lebur atau jelas, tipis atau tebal. Ra bisa tebal atau tipis. Semuanya ditentukan huruf dan harakat di sekitarnya.'},
   {slug: 'qalqalah', glyph: 'د', hue: kindColor.bounce, intro: 'Lima huruf ini memantul ketika mati: ق ط ب ج د. Pantulannya kecil di tengah bacaan, lebih kuat saat berhenti.'},
