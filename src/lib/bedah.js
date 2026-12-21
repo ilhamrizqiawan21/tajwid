@@ -2,7 +2,7 @@
 import {gsap, reduce, onPage, onCleanup, $, $$} from './site.js'
 import {wordRules} from './analysis.js'
 import {lessons, groups} from './lessons.js'
-import {play, stop, words} from './clip.js'
+import {play, setPlaybackRate, stop, words} from './clip.js'
 import {sound} from './player.js'
 import verses from '../verses.json'
 
@@ -249,6 +249,7 @@ onPage(() => {
   playSurahBtn.onclick = playSurah
   rateBtn.onclick = () => {
     rate = rate === 1 ? .75 : 1
+    setPlaybackRate(rate)
     rateBtn.setAttribute('aria-pressed', rate !== 1)
     rateBtn.textContent = rate === 1 ? 'Lambat 0,75×' : 'Kecepatan 0,75×'
   }

@@ -1,7 +1,7 @@
 import {clipSamples, waveClip} from './audio-range.js'
 // Pemutar potongan tilawah: hanya kata yang sedang dibahas, bukan ayat penuh.
-import verses from '../verses.json'
-import timing from '../timing-halus.json'
+import verses from '../verses.json' with {type: 'json'}
+import timing from '../timing-halus.json' with {type: 'json'}
 
 // Batas kata sudah dihaluskan ke titik paling sepi (scripts/haluskan-batas.py).
 
@@ -76,6 +76,13 @@ export function stop() {
   if (current) finish(current, false)
 }
 
+// Media time already reflects playbackRate, so word boundaries stay in source seconds.
+export function setPlaybackRate(rate) {
+  if (!current) return
+  current.rate = rate
+  audio.playbackRate = rate
+}
+
 async function decode(src, signal) {
   if (cached?.src === src) return cached.buffer
   const response = await fetch(src, {signal})
@@ -90,7 +97,7 @@ export async function play({ref, range = null, onWord, onEnd, onStart, onError, 
   stop()
   const times = wordTimes(ref)
   const src = '/audio/' + verses[ref].file
-  const run = {controller: new AbortController(), onEnd, onError}
+  const run = {controller: new AbortController(), onEnd, onError, rate}
   current = run
   let offset = 0
   try {
@@ -102,7 +109,7 @@ export async function play({ref, range = null, onWord, onEnd, onStart, onError, 
       run.url = URL.createObjectURL(waveClip(buffer, start, end))
     }
     audio.src = run.url || src
-    audio.playbackRate = rate
+    audio.playbackRate = run.rate
     audio.onended = () => finish(run, true)
     audio.onerror = () => finish(run, false, true)
     await audio.play()
