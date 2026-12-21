@@ -117,3 +117,40 @@ test('WAV hanya berisi sampel terpilih dengan tepi senyap di kedua kanal', async
     }
   }
 })
+
+test('Kecepatan Bedah Ayat berubah tanpa menggeser penanda kata', async t => {
+  const audio = []
+  const frames = new Map()
+  let frame = 0
+  const mocks = {
+    Audio: class {
+      constructor() { this.currentTime = 0; this.duration = 30; audio.push(this) }
+      async play() {}
+      pause() {}
+    },
+    requestAnimationFrame: callback => { frames.set(++frame, callback); return frame },
+    cancelAnimationFrame: id => frames.delete(id),
+  }
+  const restore = []
+  for (const [key, value] of Object.entries(mocks)) {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, {value, configurable: true})
+    restore.push(() => {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor)
+      else delete globalThis[key]
+    })
+  }
+  const {play, setPlaybackRate, stop, wordTimes} = await import('./lib/clip.js')
+  t.after(() => { try { stop() } finally { restore.forEach(fn => fn()) } })
+  const seen = []
+  await play({ref: '1.1', onWord: word => seen.push(word)})
+  const [player] = audio
+  setPlaybackRate(.75)
+  assert.equal(player.playbackRate, .75)
+  assert.equal(player.currentTime, 0)
+  player.currentTime = wordTimes('1.1')[1][0] + .001
+  const [id, next] = frames.entries().next().value
+  frames.delete(id)
+  next()
+  assert.deepEqual(seen, [0, 1])
+})
